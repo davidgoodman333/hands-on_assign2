@@ -19,7 +19,8 @@ STEPS = [
     ("1", "During the match, the anti-cheat helper sends screenshots and the list of running programs."),
     ("2", "Evidence is stored write-once in the vault. Its fingerprint (hash) is kept with it."),
     ("3a", "LoL: when the game ends, Riot sends the result to our game connector."),
-    ("3b", "CS2: our match server sends the signed final score and the replay file."),
+    ("3b", "CS2: our match server sends the signed final score and the replay file. "
+           "At a LAN venue an on-site referee must also confirm the score (ADR-2)."),
     ("4", "The game connector passes on only results it can check: a code we created or a server we run. "
           "LoL results are read again from Riot."),
     ("5", "Anti-cheat adds its flags for this match."),
@@ -67,11 +68,12 @@ def build() -> C4Page:
     page.link(anti_cheat, vault, "2 Stored\nwrite-once", straight="horizontal")
     page.link(riot, connector, "3a LoL result", straight="horizontal", at=ROW[1] + 40)
     page.link(match_servers, connector, "3b CS2 score\n+ replay", exit=(1, 0.5), entry=(0, 0.8),
-              waypoints=[(COL[1] - 50, ROW[2] + 65), (COL[1] - 50, ROW[1] + 104)])
+              waypoints=[(COL[1] - 50, ROW[2] + 65), (COL[1] - 50, ROW[1] + 104)], label_position=0.29)
     page.link(connector, results, "4 Checked\nresult", straight="horizontal")
     page.link(anti_cheat, results, "5 Cheat\nflags", exit=(1, 0.85), entry=(0, 0.2),
               waypoints=[(COL[2] - 50, ROW[0] + 110.5), (COL[2] - 50, ROW[1] + 26)])
-    page.link(results, ledger, "6 Ledger entry\n(+ copy in vault)", straight="vertical")
+    page.link(results, ledger, "6 Ledger entry", straight="vertical")
+    page.link(results, vault, "6 Write-once\ncopy", straight="vertical")
     page.link(referee, results, "7 Decision", exit=(0, 0.8), entry=(1, 0.25),
               waypoints=[(COL[3] - 50, 280), (COL[3] - 50, ROW[1] + 32.5)])
     page.link(results, tournaments, "8 Official\nresult", straight="horizontal")
@@ -83,14 +85,15 @@ def build() -> C4Page:
     page.link(payouts, payment, "13 Payout order", straight="horizontal", at=ROW[2] + 40)
     page.link(payment, payouts, "14 Confirmed", straight="horizontal", at=ROW[2] + 95)
 
-    page.note(_steps_html(), COL[0], 1120, 940, 330)
+    page.note(steps_html(STEPS), COL[0], 1120, 940, 330)
     return page
 
 
 def _zones(page: C4Page) -> None:
     page.zone(Trust.NOT_TRUSTED, "Player's PC", COL[0] - 20, ROW[0] - 45, WIDTH + 40, HEIGHT + 65)
     page.zone(Trust.PARTLY_TRUSTED, "Riot", COL[0] - 20, ROW[1] - 45, WIDTH + 40, HEIGHT + 65)
-    page.zone(Trust.TRUSTED, "Our CS2 servers", COL[0] - 20, ROW[2] - 45, WIDTH + 40, HEIGHT + 65)
+    page.zone(Trust.TRUSTED, "Our CS2 servers on AWS (at a LAN venue: only partly trusted)",
+              COL[0] - 20, ROW[2] - 75, WIDTH + 40, HEIGHT + 95)
     page.zone(Trust.TRUSTED, "Our platform", COL[1] - 30, ROW[0] - 50,
               COL[3] - COL[1] + WIDTH + 60, ROW[2] - ROW[0] + HEIGHT + 80)
     page.zone(Trust.PARTLY_TRUSTED, "Partners", COL[4] - 20, ROW[0] - 50, WIDTH + 40, ROW[2] - ROW[0] + HEIGHT + 80)
@@ -99,10 +102,11 @@ def _zones(page: C4Page) -> None:
     page.boundary("Payments account", COL[3] - 15, ROW[2] - 35, WIDTH + 30, HEIGHT + 50)
 
 
-def _steps_html() -> str:
+def steps_html(steps: list[tuple[str, str]]) -> str:
+    """The numbered list of steps below a dynamic diagram (also used by diagram 3b)."""
     rows = "".join(
         f'<tr><td style="vertical-align:top;padding:2px 8px 2px 0"><b>{number}</b></td>'
         f'<td style="padding:2px 0">{text}</td></tr>'
-        for number, text in STEPS
+        for number, text in steps
     )
     return f'<b style="font-size:13px">The steps in plain words</b><table style="margin-top:6px">{rows}</table>'

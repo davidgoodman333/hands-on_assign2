@@ -64,11 +64,12 @@ def build() -> C4Page:
     payment = page.add(PAYMENT_PARTNER, PARTNER_X, 1330, WIDTH, 120)
 
     page.note(
-        "<b>Not drawn here:</b> all web traffic first passes the <b>Front door (C1)</b>: "
-        "content delivery network, web firewall and DDoS protection (diagram 6). "
+        "<b>Not drawn here:</b> all traffic to the web app, staff console and core app first passes the "
+        "<b>Front door (C1)</b>: content delivery network, web firewall and DDoS protection (diagram 6). "
+        "Only the login service and the CS2 match servers have their own public address. "
         "Finance approvals travel from the staff console through the core app; the payout service (C11) "
         "checks the finance officer's own pass itself.",
-        COL[0], 1480, 520, 100,
+        COL[0], 1480, 520, 130,
     )
 
     # People and sign-in
@@ -112,6 +113,8 @@ def build() -> C4Page:
     page.link(payouts, payout_db, "Status", straight="vertical")
     page.link(payouts, tournaments, "ID and age check passed: yes / no only", exit=(0, 0.25), entry=(1, 0.85),
               waypoints=[(340, 1360), (340, 880.5)], label_position=-0.25)
+    page.link(tournaments, payouts, "Start ID check (player reference only)", exit=(1, 0.95), entry=(0, 0.75),
+              waypoints=[(330, 893.5), (330, 1420)], label_position=0.27)
     page.link(payouts, payment, "ID checks,\npayouts", "mutual TLS", straight="horizontal", at=1358)
     page.link(payment, payouts, "Check results,\nconfirmations", "mutual TLS, signed",
               straight="horizontal", at=1420)

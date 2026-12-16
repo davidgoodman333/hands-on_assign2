@@ -41,7 +41,7 @@ PLATFORM = Element(
 
 FRONT_DOOR = Element(
     "C1", "Front door", Kind.CONTAINER,
-    "All web traffic enters here. Caches public pages, filters attacks, absorbs DDoS floods.",
+    "Website and app traffic enters here. Caches public pages, filters attacks, absorbs DDoS floods.",
     "Amazon CloudFront + AWS WAF + AWS Shield",
 )
 WEB_APP = Element(

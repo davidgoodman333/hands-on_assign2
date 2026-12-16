@@ -1,7 +1,7 @@
 """C4 notation (https://c4model.com) on top of the draw.io writer.
 
 Every diagram is drawn with these shapes, colours and legend,
-so the notation stays the same across all six diagrams.
+so the notation stays the same across all diagrams.
 """
 
 from __future__ import annotations

@@ -100,8 +100,8 @@
         <mxCell id="X4" value="&lt;b style=&quot;font-size:14px&quot;&gt;Payment &amp;amp; ID partner&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;X4 · [External system]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Licensed Swiss provider: checks ID and age (KYC) and pays out prize money.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#8C8C8C;strokeColor=#6B6B6B;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
           <mxGeometry x="1400" y="1330" width="220" height="120" as="geometry" />
         </mxCell>
-        <mxCell id="note-9" value="&lt;b&gt;Not drawn here:&lt;/b&gt; all web traffic first passes the &lt;b&gt;Front door (C1)&lt;/b&gt;: content delivery network, web firewall and DDoS protection (diagram 6). Finance approvals travel from the staff console through the core app; the payout service (C11) checks the finance officer's own pass itself." style="rounded=1;arcSize=4;absoluteArcSize=1;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fontFamily=Helvetica;fontColor=#1F1F1F;connectable=0;fillColor=#FFFFFF;strokeColor=#B0B0B0;spacing=10;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="100" y="1480" width="520" height="100" as="geometry" />
+        <mxCell id="note-9" value="&lt;b&gt;Not drawn here:&lt;/b&gt; all traffic to the web app, staff console and core app first passes the &lt;b&gt;Front door (C1)&lt;/b&gt;: content delivery network, web firewall and DDoS protection (diagram 6). Only the login service and the CS2 match servers have their own public address. Finance approvals travel from the staff console through the core app; the payout service (C11) checks the finance officer's own pass itself." style="rounded=1;arcSize=4;absoluteArcSize=1;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fontFamily=Helvetica;fontColor=#1F1F1F;connectable=0;fillColor=#FFFFFF;strokeColor=#B0B0B0;spacing=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1480" width="520" height="130" as="geometry" />
         </mxCell>
         <mxCell id="legend-title" value="&lt;b&gt;Legend&lt;/b&gt;" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=13;" vertex="1" parent="1">
           <mxGeometry x="40" y="1680" width="200" height="22" as="geometry" />
@@ -268,10 +268,18 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="link-25" value="ID checks,&lt;br&gt;payouts&lt;br&gt;&lt;i style=&quot;font-size:10px;color:#555555&quot;&gt;[mutual TLS]&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.2333;entryX=0;entryY=0.2333;" edge="1" parent="1" source="C11" target="X4">
+        <mxCell id="link-25" value="Start ID check (player reference only)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.95;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="C5" target="C11">
+          <mxGeometry relative="1" as="geometry" x="0.27">
+            <Array as="points">
+              <mxPoint x="330" y="893.5" />
+              <mxPoint x="330" y="1420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-26" value="ID checks,&lt;br&gt;payouts&lt;br&gt;&lt;i style=&quot;font-size:10px;color:#555555&quot;&gt;[mutual TLS]&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.2333;entryX=0;entryY=0.2333;" edge="1" parent="1" source="C11" target="X4">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="link-26" value="Check results,&lt;br&gt;confirmations&lt;br&gt;&lt;i style=&quot;font-size:10px;color:#555555&quot;&gt;[mutual TLS, signed]&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0;exitY=0.75;entryX=1;entryY=0.75;" edge="1" parent="1" source="X4" target="C11">
+        <mxCell id="link-27" value="Check results,&lt;br&gt;confirmations&lt;br&gt;&lt;i style=&quot;font-size:10px;color:#555555&quot;&gt;[mutual TLS, signed]&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0;exitY=0.75;entryX=1;entryY=0.75;" edge="1" parent="1" source="X4" target="C11">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>

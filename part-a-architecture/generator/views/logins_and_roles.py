@@ -16,31 +16,6 @@ PLAYERS_AND_ORGANIZERS = Element(
 COL = [60, 390, 720, 1050, 1380]
 WIDTH = 230
 
-# (role, may do, only within, extra protection)
-ROLES = [
-    ("Spectator", "See public brackets, schedules and live scores", "Public pages", "No account needed"),
-    ("Player", "Join a team, check in, see own matches, confirm own results",
-     "Own account and own matches", "Passkey. ID and age check before the first prize match (ADR-4)"),
-    ("Team captain", "Register the team, manage the roster, confirm or dispute results",
-     "Own team", "Roster is locked at check-in"),
-    ("Sponsor", "See reach numbers (out of scope)", "Tournaments they sponsor", "Read-only"),
-    ("Organizer", "Create and run tournaments: rules, schedule, brackets", "Own organization only",
-     "Passkey. After the start, bracket changes need a referee's OK. "
-     "Nothing is deleted, only archived and restorable"),
-    ("Referee", "Confirm results, view evidence, decide disputes, disqualify",
-     "Assigned tournaments, during the event",
-     "Security key. Overturning a result needs a second referee and a written reason"),
-    ("Platform admin", "Manage organizer accounts, support, settings",
-     "Whole platform, but cannot change results or payouts",
-     "Security key. Emergency access needs a second admin, is time-limited and raises an alert"),
-    ("Finance officer", "Approve payouts, see ID-check status", "Payout service only",
-     "Security key. Payouts above 1,000 CHF need a second finance officer. Cannot change results"),
-    ("Betting partner (system)", "Receive published schedules and results", "Published data only",
-     "Mutual TLS + API key + fixed IP address. Cannot ask us for anything"),
-    ("Payment partner (system)", "Send ID-check results and payment confirmations", "Payout service only",
-     "Mutual TLS + signed messages"),
-]
-
 
 def build() -> C4Page:
     page = C4Page(
@@ -76,7 +51,7 @@ def build() -> C4Page:
         "1. Is the pass valid?\n\n"
         "2. Does the role allow this action?\n\n"
         "3. Is it inside the user's own organizer, team or tournament?\n\n"
-        "4. Dangerous action (bracket change after the start, overturn, big payout)? Then a second person must approve.\n\n"
+        "4. Dangerous action (bracket change after the start, overturn, big payout, staff role change)? Then a second person must approve.\n\n"
         "5. Write who, what, when, why to the audit log."
     ))
     roles_db = page.add(MAIN_DB, COL[4], 360, WIDTH, 130, description="Holds each user's roles and scopes.")
@@ -102,23 +77,11 @@ def build() -> C4Page:
 
     page.note(
         "<b>Separation of duties:</b> referees decide results, finance approves money, admins run the platform. "
-        "Nobody can do two of these, so one person (or one stolen account) cannot fix a match <i>and</i> pay for it.",
-        COL[2], 960, COL[4] + WIDTH - COL[2], 90, font_size=13,
+        "Nobody can do two of these, so one person (or one stolen account) cannot fix a match <i>and</i> pay for it."
+        "<br><br><b>Who gives out roles:</b> staff roles only by a platform admin, approved by a second admin, "
+        "never to oneself, one staff role per person. Organizers invite helpers only into their own organization. "
+        "Every role change is logged and raises an alert. The full table of who may do what follows this diagram.",
+        COL[2], 960, COL[4] + WIDTH - COL[2], 120, font_size=13,
     )
-    page.note(_roles_table_html(), COL[0] - 30, 1300, COL[4] + WIDTH - COL[0] + 60, 330)
     return page
 
-
-def _roles_table_html() -> str:
-    cell = "border:1px solid #C8C8C8;padding:4px 6px;vertical-align:top"
-    header = "".join(
-        f'<th style="{cell};background:#EEF3F8;text-align:left">{title}</th>'
-        for title in ("Role", "May do", "Only within (scope)", "Extra protection")
-    )
-    rows = "".join(
-        "<tr>" + "".join(f'<td style="{cell}">{text}</td>' for text in row) + "</tr>" for row in ROLES
-    )
-    return (
-        '<b style="font-size:14px">Who may do what</b>'
-        f'<table style="border-collapse:collapse;width:100%;margin-top:6px"><tr>{header}</tr>{rows}</table>'
-    )

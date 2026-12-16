@@ -1,0 +1,144 @@
+<mxfile host="generator" type="device">
+  <diagram id="data-flow-id-check" name="Data flow ID check">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1670" pageHeight="1202" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b style=&quot;font-size:20px&quot;&gt;3b · Data flow: ID and age check, from sign-up to check-in&lt;/b&gt;&lt;div style=&quot;font-size:13px;color:#555555;margin-top:4px&quot;&gt;C4 dynamic diagram. The fix for the pilot case of a 16-year-old with a fake ID. Numbers give the order of the steps, the box below explains each one.&lt;/div&gt;" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontFamily=Helvetica;fontColor=#1F1F1F;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-1" value="NOT TRUSTED · Player&amp;#x27;s device" style="rounded=1;arcSize=2;absoluteArcSize=1;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fontFamily=Helvetica;fontColor=#C0392B;connectable=0;dashed=1;dashPattern=10 6;strokeWidth=2;fontSize=13;fontStyle=1;strokeColor=#C0392B;fillColor=#FDF3F2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="160" width="270" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-2" value="TRUSTED · Our platform" style="rounded=1;arcSize=2;absoluteArcSize=1;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fontFamily=Helvetica;fontColor=#1E7E45;connectable=0;dashed=1;dashPattern=10 6;strokeWidth=2;fontSize=13;fontStyle=1;strokeColor=#1E7E45;fillColor=#F0F8F3;" vertex="1" parent="1">
+          <mxGeometry x="360" y="160" width="950" height="490" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-3" value="PARTLY TRUSTED · Partner" style="rounded=1;arcSize=2;absoluteArcSize=1;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fontFamily=Helvetica;fontColor=#B7770F;connectable=0;dashed=1;dashPattern=10 6;strokeWidth=2;fontSize=13;fontStyle=1;strokeColor=#B7770F;fillColor=#FEF8EC;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="160" width="270" height="490" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-4" value="Payments account" style="rounded=1;arcSize=2;absoluteArcSize=1;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fontFamily=Helvetica;fontColor=#444444;connectable=0;dashed=1;dashPattern=4 4;strokeWidth=1.5;strokeColor=#666666;fillColor=none;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1035" y="195" width="260" height="435" as="geometry" />
+        </mxCell>
+        <mxCell id="P1-player" value="&lt;b style=&quot;font-size:14px&quot;&gt;Player&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;P1 · [Person]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Wants to play a prize tournament.&lt;/div&gt;" style="shape=mxgraph.c4.person2;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;spacing=8;verticalAlign=bottom;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="200" width="210" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="C2" value="&lt;b style=&quot;font-size:14px&quot;&gt;Web app&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;C2 · [Container]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Website for players, organizers, sponsors and spectators. Public pages are cached.&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;font-style:italic;margin-top:4px&quot;&gt;Single-page web app&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="390" y="230" width="230" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="C5" value="&lt;b style=&quot;font-size:14px&quot;&gt;Tournaments &amp;amp; brackets&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;C5 · [Component]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Setup, team sign-up, check-in, schedule, brackets, live scores, reminders.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#85BBF0;strokeColor=#5D82A8;fontColor=#000000;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="720" y="230" width="230" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="D1" value="&lt;b style=&quot;font-size:14px&quot;&gt;Main database&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;D1 · [Data store]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Player profile: &amp;quot;ID check passed&amp;quot; yes / no flag. No ID data.&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;font-style:italic;margin-top:4px&quot;&gt;PostgreSQL on Amazon RDS, encrypted&lt;/div&gt;" style="shape=cylinder3;size=12;boundedLbl=1;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="720" y="480" width="230" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="C11" value="&lt;b style=&quot;font-size:14px&quot;&gt;Payout service&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;C11 · [Container]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Turns final standings into prizes, checks ID and age status, marks tax cases, sends approved payouts.&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;font-style:italic;margin-top:4px&quot;&gt;Separate AWS account&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="230" width="230" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="D4" value="&lt;b style=&quot;font-size:14px&quot;&gt;Payout database&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;D4 · [Data store]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;ID-check result, winners&amp;#x27; tax details, payout status. No ID copies, no bank details.&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;font-style:italic;margin-top:4px&quot;&gt;PostgreSQL, encrypted, payments account&lt;/div&gt;" style="shape=cylinder3;size=12;boundedLbl=1;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="480" width="230" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="X4" value="&lt;b style=&quot;font-size:14px&quot;&gt;Payment &amp;amp; ID partner&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;X4 · [External system]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Licensed Swiss provider: checks ID and age (KYC) and pays out prize money.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#8C8C8C;strokeColor=#6B6B6B;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="230" width="230" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="note-5" value="&lt;b style=&quot;font-size:13px&quot;&gt;The steps in plain words&lt;/b&gt;&lt;table style=&quot;margin-top:6px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;vertical-align:top;padding:2px 8px 2px 0&quot;&gt;&lt;b&gt;1&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:2px 0&quot;&gt;A player signs up for a prize tournament in the web app.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;vertical-align:top;padding:2px 8px 2px 0&quot;&gt;&lt;b&gt;2&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:2px 0&quot;&gt;The request reaches the tournament module only through the access check (C8): pass, role, scope.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;vertical-align:top;padding:2px 8px 2px 0&quot;&gt;&lt;b&gt;3&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:2px 0&quot;&gt;The tournament module reads the player's profile: no &quot;ID check passed&quot; flag yet, so check-in for this tournament stays closed.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;vertical-align:top;padding:2px 8px 2px 0&quot;&gt;&lt;b&gt;4&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:2px 0&quot;&gt;It asks the payout service to start a check. It sends only the player's reference, no personal data.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;vertical-align:top;padding:2px 8px 2px 0&quot;&gt;&lt;b&gt;5&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:2px 0&quot;&gt;The payout service opens a check with the partner.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;vertical-align:top;padding:2px 8px 2px 0&quot;&gt;&lt;b&gt;6&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:2px 0&quot;&gt;The web app sends the player to the partner's own page: ID, selfie and bank details go only to the partner, never through SwissArena.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;vertical-align:top;padding:2px 8px 2px 0&quot;&gt;&lt;b&gt;7&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:2px 0&quot;&gt;The partner sends a signed result: passed or failed, date of birth, its reference. The payout service accepts it only with a valid signature and only for a check it opened itself.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;vertical-align:top;padding:2px 8px 2px 0&quot;&gt;&lt;b&gt;8&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:2px 0&quot;&gt;The payout service stores only this result (no ID copies, no bank details) and applies the age rule (set in Part 1.3).&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;vertical-align:top;padding:2px 8px 2px 0&quot;&gt;&lt;b&gt;9&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:2px 0&quot;&gt;It tells the tournament module only &quot;ID and age check passed: yes / no&quot;.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;vertical-align:top;padding:2px 8px 2px 0&quot;&gt;&lt;b&gt;10&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:2px 0&quot;&gt;Yes: the flag is set and check-in opens. No: the player cannot check in to prize tournaments.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;vertical-align:top;padding:2px 8px 2px 0&quot;&gt;&lt;b&gt;11&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:2px 0&quot;&gt;Before any payout (diagram 3, step 13) the payout service reads its own record again, so a flag changed in the main database alone releases no money.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;vertical-align:top;padding:2px 8px 2px 0&quot;&gt;&lt;b&gt;&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding:2px 0&quot;&gt;&lt;i&gt;Done once per player, before the first prize match. Very big open qualifiers may move steps 3 to 10 to the prize stage, for example the last 64 (ADR-4).&lt;/i&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=1;arcSize=4;absoluteArcSize=1;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fontFamily=Helvetica;fontColor=#1F1F1F;connectable=0;fillColor=#FFFFFF;strokeColor=#B0B0B0;spacing=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="740" width="1590" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-title" value="&lt;b&gt;Legend&lt;/b&gt;" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1080" width="200" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-0" value="" style="shape=mxgraph.c4.person2;fillColor=#08427B;strokeColor=#052E56;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1110" width="22" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-0" value="Person (a role, not one individual)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="84" y="1108" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-1" value="" style="rounded=1;arcSize=6;fillColor=#438DD5;strokeColor=#2E6295;html=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="1110" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-1" value="Container: an app or service we run" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="374" y="1108" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-2" value="" style="rounded=1;arcSize=6;fillColor=#85BBF0;strokeColor=#5D82A8;html=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="1110" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-2" value="Component: a module inside the core app" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="664" y="1108" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-3" value="" style="shape=cylinder3;size=12;boundedLbl=1;fillColor=#438DD5;strokeColor=#2E6295;html=1;" vertex="1" parent="1">
+          <mxGeometry x="910" y="1110" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-3" value="Data store we run" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="954" y="1108" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-4" value="" style="rounded=1;arcSize=6;fillColor=#8C8C8C;strokeColor=#6B6B6B;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1144" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-4" value="External system (run by someone else)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="84" y="1142" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-5" value="" style="dashed=1;strokeWidth=2;strokeColor=#C0392B;fillColor=#FDF3F2;html=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="1144" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-5" value="Not trusted zone (trust boundary)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="374" y="1142" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-6" value="" style="dashed=1;strokeWidth=2;strokeColor=#B7770F;fillColor=#FEF8EC;html=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="1144" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-6" value="Partly trusted zone (trust boundary)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="664" y="1142" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-7" value="" style="dashed=1;strokeWidth=2;strokeColor=#1E7E45;fillColor=#F0F8F3;html=1;" vertex="1" parent="1">
+          <mxGeometry x="910" y="1144" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-7" value="Trusted zone (trust boundary)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="954" y="1142" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-8" value="" style="dashed=1;dashPattern=4 4;strokeWidth=1.5;strokeColor=#666666;fillColor=none;fontColor=#444444;fontSize=12;fontStyle=1;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1178" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-8" value="Boundary: parts that belong together" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="84" y="1176" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-9" value="" style="shape=line;strokeWidth=2;strokeColor=#555555;html=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="1178" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-9" value="Arrow: request or data, see label" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="374" y="1176" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="link-1" value="1 Signs up" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.475;entryX=0;entryY=0.5;" edge="1" parent="1" source="P1-player" target="C2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-2" value="2 Request&lt;br&gt;+ pass" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="C2" target="C5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-3" value="3 Reads flag&lt;br&gt;10 Sets flag" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="C5" target="D1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-4" value="4 Start&lt;br&gt;check" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.2308;entryX=0;entryY=0.2308;" edge="1" parent="1" source="C5" target="C11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-5" value="5 Open&lt;br&gt;check&lt;br&gt;&lt;i style=&quot;font-size:10px;color:#555555&quot;&gt;[mutual TLS]&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.2308;entryX=0;entryY=0.2308;" edge="1" parent="1" source="C11" target="X4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-6" value="6 Shows ID and selfie, enters bank details: on the partner&amp;#x27;s own page, never with us" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="P1-player" target="X4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="175" y="690" />
+              <mxPoint x="1535" y="690" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-7" value="7 Signed&lt;br&gt;result&lt;br&gt;&lt;i style=&quot;font-size:10px;color:#555555&quot;&gt;[mutual TLS]&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0;exitY=0.7692;entryX=1;entryY=0.7692;" edge="1" parent="1" source="X4" target="C11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-8" value="8 Stores result&lt;br&gt;11 Reads it again&lt;br&gt;before any payout" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="C11" target="D4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-9" value="9 Passed:&lt;br&gt;yes / no only" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0;exitY=0.7692;entryX=1;entryY=0.7692;" edge="1" parent="1" source="C11" target="C5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
