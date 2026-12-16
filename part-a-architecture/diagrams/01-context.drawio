@@ -1,0 +1,154 @@
+<mxfile host="generator" type="device">
+  <diagram id="context" name="Context">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="1148" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b style=&quot;font-size:20px&quot;&gt;1 · System context: who uses SwissArena GG and whom it talks to&lt;/b&gt;&lt;div style=&quot;font-size:13px;color:#555555;margin-top:4px&quot;&gt;C4 level 1. Colours show how far we trust each side; every arrow that leaves a zone crosses a trust boundary.&lt;/div&gt;" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontFamily=Helvetica;fontColor=#1F1F1F;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-1" value="NOT TRUSTED · Outside users and their devices" style="rounded=1;arcSize=2;absoluteArcSize=1;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fontFamily=Helvetica;fontColor=#C0392B;connectable=0;dashed=1;dashPattern=10 6;strokeWidth=2;fontSize=13;fontStyle=1;strokeColor=#C0392B;fillColor=#FDF3F2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="110" width="300" height="920" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-2" value="TRUSTED · SwissArena GG: platform and staff (every action logged)" style="rounded=1;arcSize=2;absoluteArcSize=1;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fontFamily=Helvetica;fontColor=#1E7E45;connectable=0;dashed=1;dashPattern=10 6;strokeWidth=2;fontSize=13;fontStyle=1;strokeColor=#1E7E45;fillColor=#F0F8F3;" vertex="1" parent="1">
+          <mxGeometry x="400" y="110" width="400" height="920" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-3" value="PARTLY TRUSTED · Partners: trusted only for their own job, every message checked" style="rounded=1;arcSize=2;absoluteArcSize=1;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fontFamily=Helvetica;fontColor=#B7770F;connectable=0;dashed=1;dashPattern=10 6;strokeWidth=2;fontSize=13;fontStyle=1;strokeColor=#B7770F;fillColor=#FEF8EC;" vertex="1" parent="1">
+          <mxGeometry x="900" y="110" width="300" height="920" as="geometry" />
+        </mxCell>
+        <mxCell id="P1" value="&lt;b style=&quot;font-size:14px&quot;&gt;Players &amp;amp; team captains&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;P1 · [Person]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Link their game account, join tournaments, play, confirm results, receive prizes. 100-5,000 per tournament.&lt;/div&gt;" style="shape=mxgraph.c4.person2;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;spacing=8;verticalAlign=bottom;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="160" width="210" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="P2" value="&lt;b style=&quot;font-size:14px&quot;&gt;Tournament organizers&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;P2 · [Person]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Customers who set up and run their own tournaments: rules, brackets, schedule. 5-20 per event.&lt;/div&gt;" style="shape=mxgraph.c4.person2;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;spacing=8;verticalAlign=bottom;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="375" width="210" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="P4" value="&lt;b style=&quot;font-size:14px&quot;&gt;Sponsors&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;P4 · [Person]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Companies that pay for visibility and check reach numbers. 3-8 per event.&lt;/div&gt;" style="shape=mxgraph.c4.person2;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;spacing=8;verticalAlign=bottom;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="590" width="210" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="P5" value="&lt;b style=&quot;font-size:14px&quot;&gt;Spectators&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;P5 · [Person]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Follow brackets and live scores, no account needed. 1,000-50,000 online at finals.&lt;/div&gt;" style="shape=mxgraph.c4.person2;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;spacing=8;verticalAlign=bottom;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="805" width="210" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="S1" value="&lt;b style=&quot;font-size:14px&quot;&gt;SwissArena GG platform&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;S1 · [Software system]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Runs e-sports tournaments end to end: sign-up, brackets, match results, cheat evidence and prize payouts.&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;font-style:italic;margin-top:4px&quot;&gt;Hosted on AWS, region Zurich&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#1168BD;strokeColor=#0B4884;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="460" y="230" width="280" height="460" as="geometry" />
+        </mxCell>
+        <mxCell id="P3" value="&lt;b style=&quot;font-size:14px&quot;&gt;Referees &amp;amp; admins&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;P3 · [Person]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;SwissArena staff and contracted referees: watch matches, judge cheating claims and disputes, approve payouts. 10-50 people.&lt;/div&gt;" style="shape=mxgraph.c4.person2;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;spacing=8;verticalAlign=bottom;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="495" y="790" width="210" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="X1" value="&lt;b style=&quot;font-size:14px&quot;&gt;Riot Games API&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;X1 · [External system]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;League of Legends: tournament codes, game results sent to us when a game ends, match details.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#8C8C8C;strokeColor=#6B6B6B;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="930" y="165" width="240" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="X2" value="&lt;b style=&quot;font-size:14px&quot;&gt;Steam Web API (Valve)&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;X2 · [External system]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;CS2 player profiles and ban history (VAC bans). CS2 results come from our own servers.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#8C8C8C;strokeColor=#6B6B6B;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="930" y="285" width="240" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="X3" value="&lt;b style=&quot;font-size:14px&quot;&gt;Game-account login&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;X3 · [External system]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Steam, Riot and Battle.net confirm which game account a player owns. We never see their passwords.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#8C8C8C;strokeColor=#6B6B6B;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="930" y="405" width="240" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="X4" value="&lt;b style=&quot;font-size:14px&quot;&gt;Payment &amp;amp; ID partner&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;X4 · [External system]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Licensed Swiss provider: checks ID and age (KYC) and pays out prize money.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#8C8C8C;strokeColor=#6B6B6B;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="930" y="525" width="240" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="X5" value="&lt;b style=&quot;font-size:14px&quot;&gt;Betting partner&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;X5 · [External system]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Licensed Swiss betting operator: gets official schedules and results in real time.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#8C8C8C;strokeColor=#6B6B6B;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="930" y="645" width="240" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="X6" value="&lt;b style=&quot;font-size:14px&quot;&gt;Email service&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;X6 · [External system]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Sends reminders and alerts. No sensitive data in messages.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#8C8C8C;strokeColor=#6B6B6B;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="930" y="765" width="240" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="X7" value="&lt;b style=&quot;font-size:14px&quot;&gt;Streaming platforms&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;X7 · [External system]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Twitch and YouTube streams, only embedded.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#9E9E9E;fontColor=#6B6B6B;spacing=8;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="930" y="885" width="240" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-title" value="&lt;b&gt;Legend&lt;/b&gt;" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1060" width="200" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-0" value="" style="shape=mxgraph.c4.person2;fillColor=#08427B;strokeColor=#052E56;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1090" width="22" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-0" value="Person (a role, not one individual)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="84" y="1088" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-1" value="" style="rounded=1;arcSize=6;fillColor=#1168BD;strokeColor=#0B4884;html=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="1090" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-1" value="Our software system" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="374" y="1088" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-2" value="" style="rounded=1;arcSize=6;fillColor=#8C8C8C;strokeColor=#6B6B6B;html=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="1090" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-2" value="External system (run by someone else)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="664" y="1088" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-3" value="" style="dashed=1;strokeWidth=2;strokeColor=#C0392B;fillColor=#FDF3F2;html=1;" vertex="1" parent="1">
+          <mxGeometry x="910" y="1090" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-3" value="Not trusted zone (trust boundary)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="954" y="1088" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-4" value="" style="dashed=1;strokeWidth=2;strokeColor=#B7770F;fillColor=#FEF8EC;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1124" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-4" value="Partly trusted zone (trust boundary)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="84" y="1122" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-5" value="" style="dashed=1;strokeWidth=2;strokeColor=#1E7E45;fillColor=#F0F8F3;html=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="1124" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-5" value="Trusted zone (trust boundary)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="374" y="1122" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-6" value="" style="shape=line;strokeWidth=2;strokeColor=#555555;html=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="1124" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-6" value="Arrow: request or data, see label" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="664" y="1122" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-7" value="" style="shape=line;strokeWidth=2;strokeColor=#9E9E9E;dashed=1;html=1;" vertex="1" parent="1">
+          <mxGeometry x="910" y="1124" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-7" value="Dashed / white: out of scope, named only" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="954" y="1122" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="link-1" value="Creates codes,&lt;br&gt;reads match details" style="edgeStyle=none;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.0435;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="S1" target="X1">
+          <mxGeometry relative="1" as="geometry" x="0.3" />
+        </mxCell>
+        <mxCell id="link-2" value="Sends game results&lt;br&gt;when a game ends" style="edgeStyle=none;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.1348;entryDx=0;entryDy=0;" edge="1" parent="1" source="X1" target="S1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-3" value="Checks CS2&lt;br&gt;ban history" style="edgeStyle=none;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.2391;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="S1" target="X2">
+          <mxGeometry relative="1" as="geometry" x="0.3" />
+        </mxCell>
+        <mxCell id="link-4" value="Confirms players&amp;#x27;&lt;br&gt;game accounts" style="edgeStyle=none;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.4565;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="S1" target="X3">
+          <mxGeometry relative="1" as="geometry" x="0.3" />
+        </mxCell>
+        <mxCell id="link-5" value="Orders ID checks&lt;br&gt;and payouts" style="edgeStyle=none;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.6196;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="S1" target="X4">
+          <mxGeometry relative="1" as="geometry" x="0.3" />
+        </mxCell>
+        <mxCell id="link-6" value="Sends check results&lt;br&gt;and confirmations" style="edgeStyle=none;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.7174;entryDx=0;entryDy=0;" edge="1" parent="1" source="X4" target="S1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-7" value="Sends published&lt;br&gt;schedules and results" style="edgeStyle=none;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.8043;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="S1" target="X5">
+          <mxGeometry relative="1" as="geometry" x="0.3" />
+        </mxCell>
+        <mxCell id="link-8" value="Sends reminders" style="edgeStyle=none;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.8804;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="S1" target="X6">
+          <mxGeometry relative="1" as="geometry" x="0.3" />
+        </mxCell>
+        <mxCell id="link-9" value="Embeds streams" style="edgeStyle=none;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#9E9E9E;fontFamily=Helvetica;fontSize=11;fontColor=#6B6B6B;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;dashed=1;exitX=1;exitY=0.9522;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="S1" target="X7">
+          <mxGeometry relative="1" as="geometry" x="0.3" />
+        </mxCell>
+        <mxCell id="link-10" value="Signs up, plays,&lt;br&gt;confirms results" style="edgeStyle=none;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.3739;entryDx=0;entryDy=0;" edge="1" parent="1" source="P1" target="S1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-11" value="Sets up and runs&lt;br&gt;tournaments" style="edgeStyle=none;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5304;entryDx=0;entryDy=0;" edge="1" parent="1" source="P2" target="S1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-12" value="Checks reach&lt;br&gt;numbers" style="edgeStyle=none;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#9E9E9E;fontFamily=Helvetica;fontSize=11;fontColor=#6B6B6B;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.687;entryDx=0;entryDy=0;" edge="1" parent="1" source="P4" target="S1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-13" value="Follows brackets&lt;br&gt;and live scores" style="edgeStyle=none;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.8435;entryDx=0;entryDy=0;" edge="1" parent="1" source="P5" target="S1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-14" value="Judges matches,&lt;br&gt;approves payouts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="P3" target="S1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
