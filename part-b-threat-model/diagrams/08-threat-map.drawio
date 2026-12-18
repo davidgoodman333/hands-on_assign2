@@ -1,0 +1,453 @@
+<mxfile host="generator" type="device">
+  <diagram id="components" name="Components">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1640" pageHeight="1802" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b style=&quot;font-size:20px&quot;&gt;8 · Where the threats hit: threats on the component diagram&lt;/b&gt;&lt;div style=&quot;font-size:13px;color:#555555;margin-top:4px&quot;&gt;Part A&amp;#x27;s diagram 2, unchanged, with a badge for every threat in threats.csv that hits a part. Badge colour = risk band now. IDs match the README and threats.csv.&lt;/div&gt;" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontFamily=Helvetica;fontColor=#1F1F1F;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-1" value="NOT TRUSTED · Internet" style="rounded=1;arcSize=2;absoluteArcSize=1;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fontFamily=Helvetica;fontColor=#C0392B;connectable=0;dashed=1;dashPattern=10 6;strokeWidth=2;fontSize=13;fontStyle=1;strokeColor=#C0392B;fillColor=#FDF3F2;" vertex="1" parent="1">
+          <mxGeometry x="80" y="110" width="260" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-2" value="PARTLY TRUSTED · Login partners" style="rounded=1;arcSize=2;absoluteArcSize=1;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fontFamily=Helvetica;fontColor=#B7770F;connectable=0;dashed=1;dashPattern=10 6;strokeWidth=2;fontSize=13;fontStyle=1;strokeColor=#B7770F;fillColor=#FEF8EC;" vertex="1" parent="1">
+          <mxGeometry x="390" y="110" width="260" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-3" value="TRUSTED · SwissArena staff" style="rounded=1;arcSize=2;absoluteArcSize=1;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fontFamily=Helvetica;fontColor=#1E7E45;connectable=0;dashed=1;dashPattern=10 6;strokeWidth=2;fontSize=13;fontStyle=1;strokeColor=#1E7E45;fillColor=#F0F8F3;" vertex="1" parent="1">
+          <mxGeometry x="700" y="110" width="260" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-4" value="NOT TRUSTED · Players&amp;#x27; PCs" style="rounded=1;arcSize=2;absoluteArcSize=1;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fontFamily=Helvetica;fontColor=#C0392B;connectable=0;dashed=1;dashPattern=10 6;strokeWidth=2;fontSize=13;fontStyle=1;strokeColor=#C0392B;fillColor=#FDF3F2;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="110" width="260" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-5" value="TRUSTED · Our platform on AWS" style="rounded=1;arcSize=2;absoluteArcSize=1;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=200;spacingTop=4;fontFamily=Helvetica;fontColor=#1E7E45;connectable=0;dashed=1;dashPattern=10 6;strokeWidth=2;fontSize=13;fontStyle=1;strokeColor=#1E7E45;fillColor=#F0F8F3;" vertex="1" parent="1">
+          <mxGeometry x="40" y="410" width="1270" height="1240" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-6" value="PARTLY TRUSTED · Partners" style="rounded=1;arcSize=2;absoluteArcSize=1;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fontFamily=Helvetica;fontColor=#B7770F;connectable=0;dashed=1;dashPattern=10 6;strokeWidth=2;fontSize=13;fontStyle=1;strokeColor=#B7770F;fillColor=#FEF8EC;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="730" width="260" height="750" as="geometry" />
+        </mxCell>
+        <mxCell id="P1,P2,P4,P5" value="&lt;b style=&quot;font-size:14px&quot;&gt;Players, organizers, sponsors, spectators&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;P1,P2,P4,P5 · [Person]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Use the web app. Spectators need no account.&lt;/div&gt;" style="shape=mxgraph.c4.person2;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;spacing=8;verticalAlign=bottom;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="105" y="150" width="210" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="X3" value="&lt;b style=&quot;font-size:14px&quot;&gt;Game-account login&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;X3 · [External system]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Steam, Riot and Battle.net confirm which game account a player owns. We never see their passwords.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#8C8C8C;strokeColor=#6B6B6B;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="410" y="190" width="220" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="P3" value="&lt;b style=&quot;font-size:14px&quot;&gt;Referees &amp;amp; admins&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;P3 · [Person]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Referees, admins and finance staff.&lt;/div&gt;" style="shape=mxgraph.c4.person2;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;spacing=8;verticalAlign=bottom;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="725" y="150" width="210" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="C12" value="&lt;b style=&quot;font-size:14px&quot;&gt;Anti-cheat helper&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;C12 · [Container]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Small program on the player&amp;#x27;s PC, no deep (kernel) access. Sends screenshots and running programs during matches.&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;font-style:italic;margin-top:4px&quot;&gt;Desktop app&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="180" width="220" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="C2" value="&lt;b style=&quot;font-size:14px&quot;&gt;Web app&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;C2 · [Container]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Website for players, organizers, sponsors and spectators. Public pages are cached.&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;font-style:italic;margin-top:4px&quot;&gt;Single-page web app&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="100" y="450" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="C4" value="&lt;b style=&quot;font-size:14px&quot;&gt;Login service&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;C4 · [Container]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Passkey sign-in (no passwords), links game accounts, hands out short-lived access passes (tokens).&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;font-style:italic;margin-top:4px&quot;&gt;Amazon Cognito&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="410" y="450" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="C3" value="&lt;b style=&quot;font-size:14px&quot;&gt;Staff console&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;C3 · [Container]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Separate website for referees, admins and finance. Staff login only.&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;font-style:italic;margin-top:4px&quot;&gt;Single-page web app&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="720" y="450" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-7" value="Core app: one program, modules inside" style="rounded=1;arcSize=2;absoluteArcSize=1;html=1;whiteSpace=wrap;align=center;verticalAlign=top;spacingLeft=10;spacingTop=4;fontFamily=Helvetica;fontColor=#444444;connectable=0;dashed=1;dashPattern=4 4;strokeWidth=1.5;strokeColor=#666666;fillColor=none;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="600" width="1230" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="C8" value="&lt;b style=&quot;font-size:14px&quot;&gt;Access check &amp;amp; audit log&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;C8 · [Component]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Every request passes here first: who is it, which role, which organizer and tournament? Every change is logged to D3.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#85BBF0;strokeColor=#5D82A8;fontColor=#000000;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="100" y="640" width="1150" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="C5" value="&lt;b style=&quot;font-size:14px&quot;&gt;Tournaments &amp;amp; brackets&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;C5 · [Component]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Setup, team sign-up, check-in, schedule, brackets, live scores, reminders.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#85BBF0;strokeColor=#5D82A8;fontColor=#000000;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="100" y="770" width="220" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="C6" value="&lt;b style=&quot;font-size:14px&quot;&gt;Match results&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;C6 · [Component]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Takes verified results, cross-checks them, runs disputes, writes the results ledger.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#85BBF0;strokeColor=#5D82A8;fontColor=#000000;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="410" y="770" width="220" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="C7" value="&lt;b style=&quot;font-size:14px&quot;&gt;Anti-cheat &amp;amp; evidence&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;C7 · [Component]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Collects screenshots, program lists and replays, flags suspicious matches for referees.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#85BBF0;strokeColor=#5D82A8;fontColor=#000000;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="720" y="770" width="220" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="C9" value="&lt;b style=&quot;font-size:14px&quot;&gt;Game connector&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;C9 · [Component]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Only door to the game world: Riot and Steam APIs and our CS2 servers. Holds API keys, respects rate limits.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#85BBF0;strokeColor=#5D82A8;fontColor=#000000;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="770" width="220" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="D1" value="&lt;b style=&quot;font-size:14px&quot;&gt;Main database&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;D1 · [Data store]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Tournaments, teams, brackets, profiles, roles. Organizers&amp;#x27; data kept apart row by row.&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;font-style:italic;margin-top:4px&quot;&gt;PostgreSQL on Amazon RDS, encrypted&lt;/div&gt;" style="shape=cylinder3;size=12;boundedLbl=1;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="100" y="970" width="220" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="D2" value="&lt;b style=&quot;font-size:14px&quot;&gt;Results ledger&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;D2 · [Data store]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Every result and referee decision. Add-only, each entry chained to the one before.&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;font-style:italic;margin-top:4px&quot;&gt;Separate PostgreSQL database&lt;/div&gt;" style="shape=cylinder3;size=12;boundedLbl=1;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="410" y="970" width="220" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="D3" value="&lt;b style=&quot;font-size:14px&quot;&gt;Evidence vault&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;D3 · [Data store]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Write-once copies of evidence, ledger entries and audit log. Nobody can delete before the end date.&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;font-style:italic;margin-top:4px&quot;&gt;Amazon S3 with Object Lock&lt;/div&gt;" style="shape=cylinder3;size=12;boundedLbl=1;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="720" y="970" width="220" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="C13" value="&lt;b style=&quot;font-size:14px&quot;&gt;CS2 match servers&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;C13 · [Container]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Game servers we run for CS2 (online on AWS, or at the LAN venue). Report score and replay file.&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;font-style:italic;margin-top:4px&quot;&gt;Amazon EC2 / venue servers&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="970" width="220" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="C10" value="&lt;b style=&quot;font-size:14px&quot;&gt;Partner feed&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;C10 · [Container]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Pushes already published schedules and results to the betting partner. Never unpublished data.&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;font-style:italic;margin-top:4px&quot;&gt;Small separate service&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="1150" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-8" value="Payments area: separate AWS account" style="rounded=1;arcSize=2;absoluteArcSize=1;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fontFamily=Helvetica;fontColor=#444444;connectable=0;dashed=1;dashPattern=4 4;strokeWidth=1.5;strokeColor=#666666;fillColor=none;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="1290" width="260" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="C11" value="&lt;b style=&quot;font-size:14px&quot;&gt;Payout service&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;C11 · [Container]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Turns final standings into prizes, checks ID and age status, marks tax cases, sends approved payouts.&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;font-style:italic;margin-top:4px&quot;&gt;Separate AWS account&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="1330" width="220" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="D4" value="&lt;b style=&quot;font-size:14px&quot;&gt;Payout database&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;D4 · [Data store]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;ID-check result, winners&amp;#x27; tax details, payout status. No ID copies, no bank details.&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;font-style:italic;margin-top:4px&quot;&gt;PostgreSQL, encrypted, payments account&lt;/div&gt;" style="shape=cylinder3;size=12;boundedLbl=1;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="1480" width="220" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="X1" value="&lt;b style=&quot;font-size:14px&quot;&gt;Riot Games API&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;X1 · [External system]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;League of Legends: tournament codes, game results sent to us when a game ends, match details.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#8C8C8C;strokeColor=#6B6B6B;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="770" width="220" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="X2" value="&lt;b style=&quot;font-size:14px&quot;&gt;Steam Web API (Valve)&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;X2 · [External system]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;CS2 player profiles and ban history (VAC bans). CS2 results come from our own servers.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#8C8C8C;strokeColor=#6B6B6B;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="970" width="220" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="X5" value="&lt;b style=&quot;font-size:14px&quot;&gt;Betting partner&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;X5 · [External system]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Licensed Swiss betting operator: gets official schedules and results in real time.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#8C8C8C;strokeColor=#6B6B6B;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="1150" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="X4" value="&lt;b style=&quot;font-size:14px&quot;&gt;Payment &amp;amp; ID partner&lt;/b&gt;&lt;div style=&quot;font-size:11px&quot;&gt;X4 · [External system]&lt;/div&gt;&lt;div style=&quot;font-size:12px;margin-top:6px&quot;&gt;Licensed Swiss provider: checks ID and age (KYC) and pays out prize money.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Helvetica;fillColor=#8C8C8C;strokeColor=#6B6B6B;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="1330" width="220" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="note-9" value="&lt;b&gt;Not drawn here:&lt;/b&gt; all traffic to the web app, staff console and core app first passes the &lt;b&gt;Front door (C1)&lt;/b&gt;: content delivery network, web firewall and DDoS protection (diagram 6). Only the login service and the CS2 match servers have their own public address. Finance approvals travel from the staff console through the core app; the payout service (C11) checks the finance officer's own pass itself." style="rounded=1;arcSize=4;absoluteArcSize=1;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fontFamily=Helvetica;fontColor=#1F1F1F;connectable=0;fillColor=#FFFFFF;strokeColor=#B0B0B0;spacing=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1480" width="520" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C11-T06" value="T06" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="1321" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C11-T07" value="T07" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#1E7E45;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="1321" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C11-T08" value="T08" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1104" y="1321" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C11-T12" value="T12" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1213" y="1321" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C12-T03" value="T03" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#C0392B;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="171" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C12-T09" value="T09" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="171" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C12-T13" value="T13" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1104" y="171" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C12-T14" value="T14" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#C0392B;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1213" y="171" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C13-T02" value="T02" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#C0392B;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="961" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C13-T03" value="T03" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#C0392B;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="961" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C13-T04" value="T04" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1104" y="961" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C13-T11" value="T11" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#C0392B;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1213" y="961" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C2-T01" value="T01" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#C0392B;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="106" y="441" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C2-T10" value="T10" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="140" y="441" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C2-T14" value="T14" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#C0392B;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="174" y="441" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C3-T06" value="T06" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="726" y="441" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C3-T09" value="T09" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="760" y="441" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C4-T01" value="T01" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#C0392B;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="416" y="441" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C4-T02" value="T02" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#C0392B;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="450" y="441" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C4-T12" value="T12" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="484" y="441" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C5-T05" value="T05" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#C0392B;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="106" y="761" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C5-T08" value="T08" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="140" y="761" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C5-T10" value="T10" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="174" y="761" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C5-T12" value="T12" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="249" y="761" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C5-T15" value="T15" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#1E7E45;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="283" y="761" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C6-T04" value="T04" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="416" y="761" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C6-T13" value="T13" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="450" y="761" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C7-T03" value="T03" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#C0392B;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="726" y="761" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C7-T12" value="T12" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="760" y="761" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C7-T13" value="T13" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="794" y="761" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C8-T06" value="T06" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="106" y="631" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C8-T09" value="T09" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="140" y="631" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C8-T10" value="T10" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="174" y="631" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C9-T02" value="T02" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#C0392B;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="761" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C9-T04" value="T04" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="761" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C9-T07" value="T07" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#1E7E45;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1104" y="761" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-C9-T12" value="T12" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1213" y="761" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-D1-T05" value="T05" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#C0392B;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="106" y="961" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-D1-T08" value="T08" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="140" y="961" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-D1-T09" value="T09" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="174" y="961" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-D1-T10" value="T10" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="215" y="961" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-D1-T14" value="T14" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#C0392B;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="249" y="961" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-D1-T15" value="T15" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#1E7E45;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="283" y="961" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-D3-T12" value="T12" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="726" y="961" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-D3-T13" value="T13" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="760" y="961" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-D3-T14" value="T14" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#C0392B;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="794" y="961" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-D4-T07" value="T07" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#1E7E45;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="1471" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-X1-T02" value="T02" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#C0392B;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1406" y="761" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-X1-T07" value="T07" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#1E7E45;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="761" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-X1-T12" value="T12" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1474" y="761" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-X3-T02" value="T02" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#C0392B;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="416" y="181" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-X4-T07" value="T07" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#1E7E45;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1406" y="1321" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-X4-T08" value="T08" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="1321" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="badge-X4-T12" value="T12" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#B7770F;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1474" y="1321" width="31" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="note-10" value="&lt;b&gt;Threat badges.&lt;/b&gt; Each badge on the top edge of a part names a threat from threats.csv that hits that part. Colour = risk band with Part A's design as it is: &lt;span style=&quot;background-color:#C0392B;color:#FFFFFF;font-weight:bold;padding:0 3px&quot;&gt;High&lt;/span&gt; 6-9, &lt;span style=&quot;background-color:#B7770F;color:#FFFFFF;font-weight:bold;padding:0 3px&quot;&gt;Medium&lt;/span&gt; 3-4, &lt;span style=&quot;background-color:#1E7E45;color:#FFFFFF;font-weight:bold;padding:0 3px&quot;&gt;Low&lt;/span&gt; 1-2. People are not badged; their threats sit on the parts they use. Not drawn in this diagram: X6 (T05)." style="rounded=1;arcSize=4;absoluteArcSize=1;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fontFamily=Helvetica;fontColor=#1F1F1F;connectable=0;fillColor=#FFFFFF;strokeColor=#B0B0B0;spacing=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="650" y="1480" width="340" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-title" value="&lt;b&gt;Legend&lt;/b&gt;" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1680" width="200" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-0" value="" style="shape=mxgraph.c4.person2;fillColor=#08427B;strokeColor=#052E56;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1710" width="22" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-0" value="Person (a role, not one individual)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="84" y="1708" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-1" value="" style="rounded=1;arcSize=6;fillColor=#438DD5;strokeColor=#2E6295;html=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="1710" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-1" value="Container: an app or service we run" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="374" y="1708" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-2" value="" style="rounded=1;arcSize=6;fillColor=#85BBF0;strokeColor=#5D82A8;html=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="1710" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-2" value="Component: a module inside the core app" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="664" y="1708" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-3" value="" style="shape=cylinder3;size=12;boundedLbl=1;fillColor=#438DD5;strokeColor=#2E6295;html=1;" vertex="1" parent="1">
+          <mxGeometry x="910" y="1710" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-3" value="Data store we run" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="954" y="1708" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-4" value="" style="rounded=1;arcSize=6;fillColor=#8C8C8C;strokeColor=#6B6B6B;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1744" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-4" value="External system (run by someone else)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="84" y="1742" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-5" value="" style="dashed=1;strokeWidth=2;strokeColor=#C0392B;fillColor=#FDF3F2;html=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="1744" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-5" value="Not trusted zone (trust boundary)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="374" y="1742" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-6" value="" style="dashed=1;strokeWidth=2;strokeColor=#B7770F;fillColor=#FEF8EC;html=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="1744" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-6" value="Partly trusted zone (trust boundary)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="664" y="1742" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-7" value="" style="dashed=1;strokeWidth=2;strokeColor=#1E7E45;fillColor=#F0F8F3;html=1;" vertex="1" parent="1">
+          <mxGeometry x="910" y="1744" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-7" value="Trusted zone (trust boundary)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="954" y="1742" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-8" value="" style="dashed=1;dashPattern=4 4;strokeWidth=1.5;strokeColor=#666666;fillColor=none;fontColor=#444444;fontSize=12;fontStyle=1;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1778" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-8" value="Boundary: parts that belong together" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="84" y="1776" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-9" value="" style="shape=line;strokeWidth=2;strokeColor=#555555;html=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="1778" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-9" value="Arrow: request or data, see label" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#1F1F1F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="374" y="1776" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="link-1" value="Uses (HTTPS)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="P1,P2,P4,P5" target="C2">
+          <mxGeometry relative="1" as="geometry" x="-0.3" />
+        </mxCell>
+        <mxCell id="link-2" value="Uses (HTTPS)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="P3" target="C3">
+          <mxGeometry relative="1" as="geometry" x="-0.3" />
+        </mxCell>
+        <mxCell id="link-3" value="Sign-in" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="C2" target="C4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-4" value="Staff sign-in&lt;br&gt;(security key)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="C3" target="C4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-5" value="Confirms&lt;br&gt;game account" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="C4" target="X3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-6" value="API calls with token" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0.5;exitY=1;entryX=0.0957;entryY=0;" edge="1" parent="1" source="C2" target="C8">
+          <mxGeometry relative="1" as="geometry" x="-0.5" />
+        </mxCell>
+        <mxCell id="link-7" value="API calls with token" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0.5;exitY=1;entryX=0.6348;entryY=0;" edge="1" parent="1" source="C3" target="C8">
+          <mxGeometry relative="1" as="geometry" x="-0.5" />
+        </mxCell>
+        <mxCell id="link-8" value="Uploads screenshots&lt;br&gt;and program lists" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0.5;exitY=1;entryX=0.9043;entryY=0;" edge="1" parent="1" source="C12" target="C8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-9" value="Verified results" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="C9" target="C6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1140" y="740" />
+              <mxPoint x="520" y="740" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-10" value="Cheat&lt;br&gt;flags" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="C7" target="C6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-11" value="Official&lt;br&gt;result" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="C6" target="C5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-12" value="Reads and&lt;br&gt;writes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="C5" target="D1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-13" value="Adds entries&lt;br&gt;(never edits)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="C6" target="D2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-14" value="Stores evidence" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="C7" target="D3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-15" value="Write-once&lt;br&gt;copy" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.88;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="C6" target="D3">
+          <mxGeometry relative="1" as="geometry" x="0.4">
+            <Array as="points">
+              <mxPoint x="675" y="884" />
+              <mxPoint x="675" y="1035" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-16" value="Score and replay,&lt;br&gt;signed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="C13" target="C9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-17" value="Codes and&lt;br&gt;match details&lt;br&gt;&lt;i style=&quot;font-size:10px;color:#555555&quot;&gt;[HTTPS + API key]&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.1923;entryX=0;entryY=0.1923;" edge="1" parent="1" source="C9" target="X1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-18" value="Game result&lt;br&gt;when a game ends&lt;br&gt;&lt;i style=&quot;font-size:10px;color:#555555&quot;&gt;[HTTPS callback]&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0;exitY=0.6154;entryX=1;entryY=0.6154;" edge="1" parent="1" source="X1" target="C9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-19" value="Ban check" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.85;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="C9" target="X2">
+          <mxGeometry relative="1" as="geometry" x="0.5">
+            <Array as="points">
+              <mxPoint x="1295" y="880" />
+              <mxPoint x="1295" y="1035" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-20" value="Published schedules and results" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="C5" target="C10">
+          <mxGeometry relative="1" as="geometry" x="0.5">
+            <Array as="points">
+              <mxPoint x="75" y="874" />
+              <mxPoint x="75" y="1205" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-21" value="Real-time feed&lt;br&gt;&lt;i style=&quot;font-size:10px;color:#555555&quot;&gt;[mutual TLS]&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="C10" target="X5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-22" value="Final standings (read-only)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0;exitY=0.92;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="C6" target="C11">
+          <mxGeometry relative="1" as="geometry" x="0.55">
+            <Array as="points">
+              <mxPoint x="365" y="890" />
+              <mxPoint x="365" y="1390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-23" value="Status" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="C11" target="D4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-24" value="ID and age check passed: yes / no only" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=1;entryY=0.85;entryDx=0;entryDy=0;" edge="1" parent="1" source="C11" target="C5">
+          <mxGeometry relative="1" as="geometry" x="-0.25">
+            <Array as="points">
+              <mxPoint x="340" y="1360" />
+              <mxPoint x="340" y="880.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-25" value="Start ID check (player reference only)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.95;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="C5" target="C11">
+          <mxGeometry relative="1" as="geometry" x="0.27">
+            <Array as="points">
+              <mxPoint x="330" y="893.5" />
+              <mxPoint x="330" y="1420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-26" value="ID checks,&lt;br&gt;payouts&lt;br&gt;&lt;i style=&quot;font-size:10px;color:#555555&quot;&gt;[mutual TLS]&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.2333;entryX=0;entryY=0.2333;" edge="1" parent="1" source="C11" target="X4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-27" value="Check results,&lt;br&gt;confirmations&lt;br&gt;&lt;i style=&quot;font-size:10px;color:#555555&quot;&gt;[mutual TLS, signed]&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=blockThin;endFill=1;endSize=10;strokeWidth=1.5;strokeColor=#555555;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=10;exitX=0;exitY=0.75;entryX=1;entryY=0.75;" edge="1" parent="1" source="X4" target="C11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

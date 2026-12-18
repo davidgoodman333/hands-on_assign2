@@ -1,0 +1,235 @@
+<mxfile host="generator" type="device">
+  <diagram id="risk-matrix" name="Risk matrix">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1740" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b style=&quot;font-size:20px&quot;&gt;7 · Risk matrix: likelihood x impact, now and after mitigation&lt;/b&gt;&lt;div style=&quot;font-size:13px;color:#555555;margin-top:4px&quot;&gt;The 15 threats of the STRIDE pass, rated with the scales in README section 6. Score = likelihood x impact (1 to 9). IDs match threats.csv and the README.&lt;/div&gt;" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1500" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="now-heading" value="&lt;b&gt;Now: Part A as designed&lt;/b&gt;" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=center;verticalAlign=top;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="150" y="125" width="720" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="now-l3" value="High (3)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=right;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="45" y="175" width="95" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="now-cell-31" value="score 3" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FEF8EC;strokeColor=#B7770F;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#B7770F;align=right;verticalAlign=top;spacingRight=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="150" y="175" width="240" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="now-cell-32" value="score 6" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FDF3F2;strokeColor=#C0392B;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#C0392B;align=right;verticalAlign=top;spacingRight=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="390" y="175" width="240" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="now-T11" value="&lt;b&gt;T11&lt;/b&gt; DDoS on the server of a CS2 final" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="398" y="201" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="now-T05" value="&lt;b&gt;T05&lt;/b&gt; Draft schedules leak to bettors" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="398" y="230" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="now-cell-33" value="score 9" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FDF3F2;strokeColor=#C0392B;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#C0392B;align=right;verticalAlign=top;spacingRight=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="630" y="175" width="240" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="now-T01" value="&lt;b&gt;T01&lt;/b&gt; Account takeover through recovery" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="638" y="201" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="now-T03" value="&lt;b&gt;T03&lt;/b&gt; Cheating hidden from the helper" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="638" y="230" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="now-l2" value="Medium (2)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=right;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="45" y="450" width="95" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="now-cell-21" value="score 2" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F0F8F3;strokeColor=#1E7E45;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E7E45;align=right;verticalAlign=top;spacingRight=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="150" y="450" width="240" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="now-T15" value="&lt;b&gt;T15&lt;/b&gt; Wrong bulk change to a bracket" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E7E45;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="158" y="476" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="now-cell-22" value="score 4" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FEF8EC;strokeColor=#B7770F;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#B7770F;align=right;verticalAlign=top;spacingRight=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="390" y="450" width="240" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="now-T12" value="&lt;b&gt;T12&lt;/b&gt; Quota and cost exhaustion" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B7770F;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="398" y="476" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="now-T08" value="&lt;b&gt;T08&lt;/b&gt; A minor plays prize matches" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B7770F;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="398" y="505" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="now-T13" value="&lt;b&gt;T13&lt;/b&gt; Player repudiates cheat evidence" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B7770F;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="398" y="534" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="now-T10" value="&lt;b&gt;T10&lt;/b&gt; Organizer sees another&amp;#x27;s data" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B7770F;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="398" y="563" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="now-T06" value="&lt;b&gt;T06&lt;/b&gt; Hijacked or misused staff session" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B7770F;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="398" y="592" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="now-cell-23" value="score 6" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FDF3F2;strokeColor=#C0392B;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#C0392B;align=right;verticalAlign=top;spacingRight=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="630" y="450" width="240" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="now-T14" value="&lt;b&gt;T14&lt;/b&gt; Players&amp;#x27; personal data exposed" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="638" y="476" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="now-T02" value="&lt;b&gt;T02&lt;/b&gt; Wrong game account in a roster slot" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="638" y="505" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="now-l1" value="Low (1)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=right;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="45" y="725" width="95" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="now-cell-11" value="score 1" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F0F8F3;strokeColor=#1E7E45;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E7E45;align=right;verticalAlign=top;spacingRight=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="150" y="725" width="240" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="now-cell-12" value="score 2" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F0F8F3;strokeColor=#1E7E45;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E7E45;align=right;verticalAlign=top;spacingRight=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="390" y="725" width="240" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="now-T07" value="&lt;b&gt;T07&lt;/b&gt; Forged or replayed partner messages" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E7E45;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="398" y="751" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="now-cell-13" value="score 3" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FEF8EC;strokeColor=#B7770F;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#B7770F;align=right;verticalAlign=top;spacingRight=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="630" y="725" width="240" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="now-T04" value="&lt;b&gt;T04&lt;/b&gt; Forged LAN result with a copied key" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B7770F;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="638" y="751" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="now-T09" value="&lt;b&gt;T09&lt;/b&gt; Insiders bypass second-person rules" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B7770F;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="638" y="780" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="now-i1" value="Low (1)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=center;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="150" y="1006" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="now-i2" value="Medium (2)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=center;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="390" y="1006" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="now-i3" value="High (3)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=center;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="630" y="1006" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="now-impact-axis" value="&lt;b&gt;Impact →&lt;/b&gt;" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=center;verticalAlign=top;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="150" y="1030" width="720" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="now-likelihood-axis" value="&lt;b&gt;↑ Likelihood&lt;/b&gt;" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=right;verticalAlign=top;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="15" y="151" width="125" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="after-heading" value="&lt;b&gt;After the recommended mitigations&lt;/b&gt;" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=center;verticalAlign=top;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="125" width="720" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="after-l3" value="High (3)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=right;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="915" y="175" width="95" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="after-cell-31" value="score 3" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FEF8EC;strokeColor=#B7770F;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#B7770F;align=right;verticalAlign=top;spacingRight=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="175" width="240" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="after-cell-32" value="score 6" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FDF3F2;strokeColor=#C0392B;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#C0392B;align=right;verticalAlign=top;spacingRight=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="175" width="240" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="after-cell-33" value="score 9" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FDF3F2;strokeColor=#C0392B;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#C0392B;align=right;verticalAlign=top;spacingRight=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="175" width="240" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="after-l2" value="Medium (2)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=right;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="915" y="450" width="95" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="after-cell-21" value="score 2" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F0F8F3;strokeColor=#1E7E45;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E7E45;align=right;verticalAlign=top;spacingRight=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="450" width="240" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="after-T15" value="&lt;b&gt;T15&lt;/b&gt; Wrong bulk change to a bracket" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E7E45;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1028" y="476" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="after-cell-22" value="score 4" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FEF8EC;strokeColor=#B7770F;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#B7770F;align=right;verticalAlign=top;spacingRight=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="450" width="240" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="after-T11" value="&lt;b&gt;T11&lt;/b&gt; DDoS on the server of a CS2 final" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B7770F;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1268" y="476" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="after-T05" value="&lt;b&gt;T05&lt;/b&gt; Draft schedules leak to bettors" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B7770F;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1268" y="505" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="after-cell-23" value="score 6" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FDF3F2;strokeColor=#C0392B;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#C0392B;align=right;verticalAlign=top;spacingRight=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="450" width="240" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="after-T03" value="&lt;b&gt;T03&lt;/b&gt; Cheating hidden from the helper" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1508" y="476" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="after-l1" value="Low (1)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=right;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="915" y="725" width="95" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="after-cell-11" value="score 1" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F0F8F3;strokeColor=#1E7E45;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E7E45;align=right;verticalAlign=top;spacingRight=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="725" width="240" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="after-cell-12" value="score 2" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#F0F8F3;strokeColor=#1E7E45;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E7E45;align=right;verticalAlign=top;spacingRight=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="725" width="240" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="after-T12" value="&lt;b&gt;T12&lt;/b&gt; Quota and cost exhaustion" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E7E45;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1268" y="751" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="after-T08" value="&lt;b&gt;T08&lt;/b&gt; A minor plays prize matches" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E7E45;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1268" y="780" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="after-T13" value="&lt;b&gt;T13&lt;/b&gt; Player repudiates cheat evidence" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E7E45;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1268" y="809" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="after-T10" value="&lt;b&gt;T10&lt;/b&gt; Organizer sees another&amp;#x27;s data" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E7E45;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1268" y="838" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="after-T06" value="&lt;b&gt;T06&lt;/b&gt; Hijacked or misused staff session" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E7E45;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1268" y="867" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="after-T04" value="&lt;b&gt;T04&lt;/b&gt; Forged LAN result with a copied key" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E7E45;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1268" y="896" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="after-T09" value="&lt;b&gt;T09&lt;/b&gt; Insiders bypass second-person rules" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E7E45;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1268" y="925" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="after-T07" value="&lt;b&gt;T07&lt;/b&gt; Forged or replayed partner messages" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E7E45;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1268" y="954" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="after-cell-13" value="score 3" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FEF8EC;strokeColor=#B7770F;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#B7770F;align=right;verticalAlign=top;spacingRight=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="725" width="240" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="after-T01" value="&lt;b&gt;T01&lt;/b&gt; Account takeover through recovery" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B7770F;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1508" y="751" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="after-T14" value="&lt;b&gt;T14&lt;/b&gt; Players&amp;#x27; personal data exposed" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B7770F;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1508" y="780" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="after-T02" value="&lt;b&gt;T02&lt;/b&gt; Wrong game account in a roster slot" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B7770F;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1F1F1F;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1508" y="809" width="224" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="after-i1" value="Low (1)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=center;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="1006" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="after-i2" value="Medium (2)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=center;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="1006" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="after-i3" value="High (3)" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=center;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="1006" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="after-impact-axis" value="&lt;b&gt;Impact →&lt;/b&gt;" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=center;verticalAlign=top;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="1030" width="720" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="after-likelihood-axis" value="&lt;b&gt;↑ Likelihood&lt;/b&gt;" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=right;verticalAlign=top;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="885" y="151" width="125" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-title" value="&lt;b&gt;Legend&lt;/b&gt;" style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=left;verticalAlign=top;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1090" width="200" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-0" value="" style="rounded=0;html=1;fillColor=#FDF3F2;strokeColor=#C0392B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1122" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-0" value="Score 6 to 9: High. Act before the first international series." style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=left;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="84" y="1120" width="410" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-1" value="" style="rounded=0;html=1;fillColor=#FEF8EC;strokeColor=#B7770F;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="510" y="1122" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-1" value="Score 3 to 4: Medium. Plan within the next months." style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=left;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="554" y="1120" width="410" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-swatch-2" value="" style="rounded=0;html=1;fillColor=#F0F8F3;strokeColor=#1E7E45;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="980" y="1122" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-text-2" value="Score 1 to 2: Low. Accept and monitor." style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=left;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1024" y="1120" width="410" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-read" value="&lt;b&gt;How to read it:&lt;/b&gt; each chip is one threat from threats.csv, placed by its likelihood (row) and impact (column). The left grid rates the risk with Part A's design as it is; the right grid shows the residual risk after the mitigations in README sections 11 and 12. A chip that stays in a red cell (T03) is a risk management must accept knowingly. Ties inside a cell are ordered by rank." style="text=1;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#1F1F1F;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1160" width="1380" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
