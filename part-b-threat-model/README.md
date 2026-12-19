@@ -3,7 +3,7 @@
 This is Member B's part of Assignment 2: **Part 2** (threat identification, risk assessment, mitigation strategy).
 It builds on Part A at commit `e65e827` ([part-a-architecture/README.md](../part-a-architecture/README.md)) and uses Part A's IDs (P, S, C, D, X) and terms everywhere: front door (C1), access check (C8), pass (the 15-minute token), results ledger (D2), evidence vault (D3), payout service (C11).
 
-> **Status 19 Dec: reviewed by Member C.** `threats.csv` is the single source of truth: both diagrams are built from it, and `python -m partb.check` checks that the tables in this README say the same. Changes this model asks of Part A are listed in [section 16](#16-requested-changes-to-part-a) and, ready to send, in [requests-for-member-a.md](requests-for-member-a.md). The top 5 for the executive summary are in [top5-for-executive-summary.md](top5-for-executive-summary.md).
+> **Status 19 Dec: reviewed by Member C.** `threats.csv` is the single source of truth: both diagrams are built from it, and `python -m partb.check` checks that the tables in this README say the same. The 15 additions to Part A are accepted and listed in [section 16](#16-accepted-additions-to-part-a); details are in [requests-for-member-a.md](requests-for-member-a.md). The top 5 for the executive summary are in [top5-for-executive-summary.md](top5-for-executive-summary.md).
 
 **Contents**
 
@@ -22,7 +22,7 @@ It builds on Part A at commit `e65e827` ([part-a-architecture/README.md](../part
 13. [Residual risk and who accepts it](#13-residual-risk-and-who-accepts-it)
 14. [Top 5 risks for the executive summary](#14-top-5-risks-for-the-executive-summary)
 15. [Limitations of STRIDE and of our assumptions](#15-limitations-of-stride-and-of-our-assumptions)
-16. [Requested changes to Part A](#16-requested-changes-to-part-a)
+16. [Accepted additions to Part A](#16-accepted-additions-to-part-a)
 17. [Traceability](#17-traceability)
 18. [Sources](#18-sources)
 19. [AI use (for the appendix)](#19-ai-use-for-the-appendix)
@@ -54,7 +54,7 @@ The threat model goes deep where Part A does: accounts and admin rights, match r
 
 **How we used the EoP deck.** As a checklist, not as a game: there is no record of a team game session behind this model. We went through all 87 cards of the course deck (LogMeIn 2018 with the Privacy suit, based on Microsoft 2009, CC BY 3.0) and noted which threat each matching card supports. 70 applied; 17 did not fit the design (for example "default admin password", since nobody has a password with us). The cards are listed per threat in `threats.csv` and per suit in Appendix A.
 
-**Inputs.** Part A at commit `e65e827`, the scenario, the Moodle brief, the team briefing and the course material. We checked product and partner claims that are new in this part on official pages (section 18); what we could not confirm is left out or marked as open.
+**Inputs.** Part A at commit `e65e827`, the scenario, the Moodle brief, the team briefing and the course material. We checked product and partner claims that are new in this part on official pages (section 18); what we could not confirm is left out.
 
 ---
 
@@ -307,7 +307,7 @@ A sanctioned player can claim that SwissArena faked the screenshots, because evi
 
 Harassers or scrapers can collect names, teams and linked game accounts from public pages (C2), and the helper (C12) collects screenshots and program lists that can show more than the game and must stay in the vault (D3) for at least 6 months, so that young players are doxxed and we hold more data than we need. Flows F1, F4.
 
-- **Part A today:** no ID copies or bank details (ADR-4), retention to be set in Part 1.3. Part A does not say which profile fields are public, and data in the vault cannot be deleted early (ADR-2).
+- **Part A today:** no ID copies or bank details (ADR-4), retention set in Part 1.3 (184 days). Part A does not say which profile fields are public, and data in the vault cannot be deleted early (ADR-2).
 - **Likelihood 2:** scraping needs no skill and the scenario names doxxing, but this is a design gap, not a proven leak.
 - **Impact 3:** personal data of many players, some of them minors.
 
@@ -356,7 +356,7 @@ Threats rarely come alone (Erl and Barceló Monroy ch. 7). Three chains show how
 2. A syndicate approaches players and a team loses on purpose (fraud outside STRIDE).
 3. The result is technically valid and is chained in the ledger (D2).
 
-Part A's ledger proves that a result was not changed, not that it was played honestly. Only reports of unusual bets from X5, compared with the view log in D3, can connect the leak to the match. This is where STRIDE ends (section 15).
+Part A's ledger proves that a result was not changed, not that it was played honestly. Only reports of unusual bets from X5, compared with the view log in D3, can connect the leak to the match. A suspicion is reported at once to Gespa, and for CS2 also to Valve (Part 1.3). This is where STRIDE ends (section 15).
 
 **Chain 3: from a staff laptop to a disqualification and a payout**
 1. Malware on a referee's laptop (outside Part A's scope) steals the session (T06, C3).
@@ -395,23 +395,23 @@ Part A's ledger proves that a result was not changed, not that it was played hon
 - **Prevent:** players connect to a static anycast address on the AWS edge network instead of the server's own address, and the edge forwards the traffic. AWS Global Accelerator offers this with EC2 servers as endpoints, for UDP and in the Zurich region. A leaked address then points to the edge, and a move to another server needs no new address. Every final gets a hot-standby server.
 - **Detect:** network alarms on the game server network; the referee watches the connection quality.
 - **Respond:** pause, switch to the standby server, status page.
-- **Open decision:** AWS Shield Advanced (USD 3,000 per month, ADR-1) after the first series, with the logs of the March 2024 attack. We could not confirm on AWS's pages how far Shield covers game traffic behind this entry point, so check that first.
+- **Decision:** no AWS Shield Advanced (USD 3,000 per month, ADR-1). The free Shield Standard already protects a *standard* accelerator against all known network and transport layer attacks, the layers game traffic uses. Review after the first series, with the logs of the March 2024 attack.
 - **Components changed:** C13 and its network (diagram 6).
-- **Trade-off:** a monthly cost we have not priced yet, possibly some extra latency, and one standby server per final.
+- **Trade-off:** about 18 USD per month for each entry point plus 0.015 USD per GB of traffic within Europe, possibly some extra latency, and one standby server per final.
 - **Residual:** a very large attack on the entry point, or attacks on the players' home connections.
 
 ### T05 Draft schedules leak to bettors (residual 2 x 2 = 4, owner: CEO)
 
-- **Prevent:** publish as soon as a schedule is fixed; show drafts only to the organizer staff assigned to that tournament, and to referees only their own matches; send reminders only after publication; give every viewer a slightly different draft (order or wording), so a leaked copy points to its source; add a confidentiality clause to organizer and volunteer agreements.
+- **Prevent:** publish as soon as a schedule is fixed; show drafts only to the organizer staff assigned to that tournament, and to referees only their own matches; send reminders only after publication; give every viewer a slightly different draft (order or wording), so a leaked copy points to its source; add a confidentiality clause to organizer and volunteer agreements; ban staff, players and teams from betting on SwissArena tournaments.
 - **Detect:** the betting contract asks X5 to report unusual bets on our matches, and we compare those reports with the view log in D3.
-- **Respond:** revoke access, sanction under the agreement, inform the betting partner.
+- **Respond:** revoke access, sanction under the agreement, inform the betting partner; report suspected match-fixing at once to the gambling authority Gespa, and for CS2 also to Valve (Part 1.3).
 - **Components changed:** C5, C8, D1, X6; C10 only for the contract, no new data flow.
 - **Trade-off:** less flexibility for organizers, some extra code, contract work.
 - **Residual:** a phone photo of the screen, or someone simply telling.
 
 ### T14 Players' personal data exposed (residual 1 x 3 = 3, owner: CEO)
 
-- **Prevent:** only nickname and team are public by default. Adults can opt in to show more, minors cannot. The helper captures only the game window and the program information it needs. Each piece of evidence gets the shortest end date the rules allow (6 months, longer only for open disputes), set with Member C. C1 limits requests to public pages.
+- **Prevent:** only nickname and team are public by default. Adults can opt in to show more, minors cannot. The helper captures only the game window and the program information it needs. Each piece of evidence gets the shortest end date the rules allow (6 months, longer only for open disputes; Part 1.3). C1 limits requests to public pages.
 - **Detect:** alerts on scraping patterns at C1.
 - **Respond:** takedown requests and a written data-breach process (legal duties in Part 1.3).
 - **Components changed:** C2, D1, C12, C7, D3, C1.
@@ -421,7 +421,7 @@ Part A's ledger proves that a result was not changed, not that it was played hon
 ### T02 Wrong game account in a roster slot (residual 1 x 3 = 3, owner: head of competition)
 
 - **Prevent:** the Steam adapter uses a maintained library and checks every answer as OpenID 2.0 section 11 requires (return address, discovered information, nonce, signature). C4 stores one standard ID per game account. C13 admits only the linked accounts of the checked-in roster, which C5 sends through C9 at server start. Unlinking and relinking triggers a cool-down and a staff alert.
-- **Detect:** after each LoL game C9 compares the players in Riot's match data with the roster; a mismatch marks the result "disputed". We could not confirm from Riot's public docs whether tournament codes can be limited to listed players.
+- **Detect:** after each LoL game C9 compares the players in Riot's match data with the roster; a mismatch marks the result "disputed". This backs up Riot's own limit: a tournament code can carry a list of allowed players (`allowedParticipants`), which C9 fills from the roster. Riot checks the list for the lobby as a whole, not per team.
 - **Respond:** referee review, forfeit under the organizer's rules.
 - **Components changed:** C4, C5, C9, C13, C6.
 - **Trade-off:** little money, some development work, and substitutes must be registered before check-in.
@@ -478,38 +478,38 @@ By the ranking rule: **T01** account takeover, **T03** hidden cheating, **T11** 
 ## 15. Limitations of STRIDE and of our assumptions
 
 - **Structure, not completeness.** STRIDE gives structure, not a guarantee that we found everything. The categories also overlap, so some threats have a second letter.
-- **Privacy.** STRIDE covers over-collection, linkability and retention badly. We added the EoP Privacy suit, which led to T14 and the legal items for Member C (R54). LINDDUN would be the proper method for more depth.
+- **Privacy.** STRIDE covers over-collection, linkability and retention badly. We added the EoP Privacy suit, which led to T14 and the legal items in Part 1.3 (R54). LINDDUN would be the proper method for more depth.
 - **Fraud by legitimate users.** Match-fixing (R55, chain 2), sharing an account by agreement (T02) and smurfing have no STRIDE box, because the system works as designed. The same goes for money laundering and for splitting prizes below 1,000 CHF (R56): the partner carries the anti-money-laundering duties (ADR-4), the tax rule is in Part 1.3.
 - **Collusion and physical access.** Two people working together (T09) or access at a LAN venue (T04) are hard to express per element; we modelled them as insider threats.
 - **Our ratings.** They are qualitative, made by one person with AI support, and based on no incident data beyond the seven pilot incidents. Someone else might move a few threats by one step.
 - **Design, not code.** We rated Part A's design. Bugs in the later code need code review and testing.
 - **Part A's assumptions** (its section 2: Riot production access, few LAN events, licensed partners, team size). If they change, the affected threats must be rated again.
-- **Partners we cannot control.** Riot can end our access, and the ID partner can decide wrongly (R31). We name these business risks but do not model them. One is concrete: **Riot's developer policies say that a product cannot feature betting or gambling functionality, and that tournaments must not include gambling** (last updated 29 May 2025). Whether LoL results from the Riot API may go to the betting partner (ADR-5, C10) is therefore an open legal question for management and Member C (R57). If not, the feed carries CS2 data only.
-- **Scope and time.** What Part A leaves out was not analysed. The model is a snapshot and must be repeated when Part A changes, at the latest when the requests in section 16 are decided.
+- **Partners we cannot control.** Riot can end our access, and the ID partner can decide wrongly (R31). We name these business risks but do not model them. One is concrete: **Riot's developer policies say that a product cannot feature betting or gambling functionality, and that tournaments must not include gambling** (last updated 29 May 2025). So LoL results do not go to the betting partner: the feed (ADR-5, C10) carries CS2 data only (R57, Part 1.3).
+- **Scope and time.** What Part A leaves out was not analysed. The model is a snapshot and must be repeated when Part A changes, at the latest before the second series.
 
 ---
 
-## 16. Requested changes to Part A
+## 16. Accepted additions to Part A
 
-Part B stays valid without these changes: the mitigations are recommendations, and the risk matrix shows the risk both with Part A as it is and after the recommendations. No new IDs are needed; every item is part of an existing ID. The same list, ready to send, is in [requests-for-member-a.md](requests-for-member-a.md).
+These 15 items were accepted on 19 Dec and are part of the design. The risk matrix shows the risk before and after them. No new IDs are needed; every item is part of an existing ID. The details are in [requests-for-member-a.md](requests-for-member-a.md).
 
 | No. | What | Why | Threats | Where in Part A | Status |
 |---|---|---|---|---|---|
-| 1 | Design account recovery: second passkey or recovery codes at sign-up; human-checked recovery with a new ID check at X4; 72-hour cool-down; notifications | Recovery is the easiest way in and not designed yet | T01 | ADR-3 (decision and security), diagram 4 note | proposed |
-| 2 | Roster allow-list at C13; post-match roster comparison for LoL in C9; canonical game-account IDs; Steam answers verified as OpenID 2.0 section 11 requires | Nothing says who may enter a running match | T02 | ADR-2, ADR-3, diagram 3 (step 4 text) | proposed |
-| 3 | Per-match signing of evidence by the helper (C12) at capture; fingerprint into D2 and D3 on arrival | Evidence is fingerprinted only when stored | T03, T13 | Diagram 3 (steps 1 and 2) | proposed |
-| 4 | Decisive stages of the series at LAN or proctored; referee replay review for flagged and random prize matches | Online anti-cheat without kernel access cannot reach Low | T03 | Section 2 (assumptions) or section 8 | proposed (management decision) |
-| 5 | Static anycast entry point for C13 instead of the server's own address; hot-standby server per final | The match server address is the open DDoS target | T11 | ADR-1, diagram 6 (game server network, DDoS note) | proposed |
-| 6 | Draft-schedule rules: short draft window, assigned staff only, reminders only after publication | Reminders and broad draft access widen the leak path | T05 | ADR-5, diagram 5 (X6 card) | proposed |
-| 7 | Transaction signing for payouts and disqualifications; a second referee confirms disqualifications in prize tournaments; escaping and content security policy in C3 | A stolen or relayed pass is still a valid pass | T06 | ADR-3, role table, diagram 2 note | proposed |
-| 8 | Engineers' production access as an assumption and a rule: per task, approved, time-limited, logged; C8 rules and helper releases only through reviewed, signed changes | Part A has no rule for production access (F17) | T09 | Section 2 or section 6 (P3 description), diagram 6 log account note | proposed |
-| 9 | `FORCE ROW LEVEL SECURITY` and an app role that is not the table owner | Table owners bypass row-level security by default | T10 | ADR-3, section 7 question 6 | proposed |
-| 10 | Privacy defaults for public profiles; the helper captures only the game window (with Member C) | Public fields and capture scope are not defined | T14 | Section 2 or ADR-3, C12 description in catalog.py | proposed |
-| 11 | AWS WAF web ACL with rate limits on the Cognito user pool | The login service has its own public address outside the front door | T12 | Diagram 6 (DDoS note point 3), section 6 (C4) | proposed |
-| 12 | Partner messages carry player reference, unique message ID and time; C11 rejects duplicates and old messages | Replays are not excluded in the text | T07 | Diagram 5 (X4 card), diagram 3b step 7 | proposed |
-| 13 | No prize-stage exception for the international series; check-in asks C11 directly | Removes the remaining minor path | T08 | ADR-4, diagram 3b note | proposed |
-| 14 | One day key per venue server; the referee compares with the server's scoreboard and replay before confirming | Narrows what a copied key can sign | T04 | ADR-2 | proposed |
-| 15 | Name Riot's betting and gambling policy under "Partners we cannot control" | Possible conflict with the LoL part of the betting feed | none (R57) | Section 8 | proposed |
+| 1 | Design account recovery: second passkey or recovery codes at sign-up; human-checked recovery with a new ID check at X4; 72-hour cool-down; notifications | Recovery is the easiest way in and not designed yet | T01 | ADR-3 (decision and security), diagram 4 note | accepted |
+| 2 | Roster allow-list at C13; post-match roster comparison for LoL in C9; canonical game-account IDs; Steam answers verified as OpenID 2.0 section 11 requires | Nothing says who may enter a running match | T02 | ADR-2, ADR-3, diagram 3 (step 4 text) | accepted |
+| 3 | Per-match signing of evidence by the helper (C12) at capture; fingerprint into D2 and D3 on arrival | Evidence is fingerprinted only when stored | T03, T13 | Diagram 3 (steps 1 and 2) | accepted |
+| 4 | Decisive stages of the series at LAN or proctored; referee replay review for flagged and random prize matches | Online anti-cheat without kernel access cannot reach Low | T03 | Section 2 (assumptions) or section 8 | accepted |
+| 5 | Static anycast entry point for C13 instead of the server's own address; hot-standby server per final | The match server address is the open DDoS target | T11 | ADR-1, diagram 6 (game server network, DDoS note) | accepted |
+| 6 | Draft-schedule rules: short draft window, assigned staff only, reminders only after publication | Reminders and broad draft access widen the leak path | T05 | ADR-5, diagram 5 (X6 card) | accepted |
+| 7 | Transaction signing for payouts and disqualifications; a second referee confirms disqualifications in prize tournaments; escaping and content security policy in C3 | A stolen or relayed pass is still a valid pass | T06 | ADR-3, role table, diagram 2 note | accepted |
+| 8 | Engineers' production access as an assumption and a rule: per task, approved, time-limited, logged; C8 rules and helper releases only through reviewed, signed changes | Part A has no rule for production access (F17) | T09 | Section 2 or section 6 (P3 description), diagram 6 log account note | accepted |
+| 9 | `FORCE ROW LEVEL SECURITY` and an app role that is not the table owner | Table owners bypass row-level security by default | T10 | ADR-3, section 7 question 6 | accepted |
+| 10 | Privacy defaults for public profiles; the helper captures only the game window (with Member C) | Public fields and capture scope are not defined | T14 | Section 2 or ADR-3, C12 description in catalog.py | accepted |
+| 11 | AWS WAF web ACL with rate limits on the Cognito user pool | The login service has its own public address outside the front door | T12 | Diagram 6 (DDoS note point 3), section 6 (C4) | accepted |
+| 12 | Partner messages carry player reference, unique message ID and time; C11 rejects duplicates and old messages | Replays are not excluded in the text | T07 | Diagram 5 (X4 card), diagram 3b step 7 | accepted |
+| 13 | No prize-stage exception for the international series; check-in asks C11 directly | Removes the remaining minor path | T08 | ADR-4, diagram 3b note | accepted |
+| 14 | One day key per venue server; the referee compares with the server's scoreboard and replay before confirming | Narrows what a copied key can sign | T04 | ADR-2 | accepted |
+| 15 | Name Riot's betting and gambling policy under "Partners we cannot control" | Possible conflict with the LoL part of the betting feed | none (R57) | Section 8 | accepted |
 
 ---
 
@@ -591,14 +591,16 @@ Products and partners (opened on 18 Dec 2026, except the two marked as taken ove
 - AWS. *AWS Region availability for AWS Global Accelerator* (Europe (Zurich) eu-central-2). <https://docs.aws.amazon.com/global-accelerator/latest/dg/preserve-client-ip-address.regions.html>
 - AWS. *Associate an AWS WAF web ACL with a user pool* (Amazon Cognito Developer Guide; one web ACL per user pool, all feature plans). <https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-waf.html>
 - AWS. *AWS Shield pricing* (Shield Advanced USD 3,000 per month; taken over from Part A). <https://aws.amazon.com/shield/pricing/>
+- AWS. *AWS Shield Standard overview* (full network and transport layer protection for Global Accelerator standard accelerators; accessed 19 Dec 2026). <https://docs.aws.amazon.com/waf/latest/developerguide/ddos-standard-summary.html>
+- Riot Games. *Developer Portal, tournament-v5: create tournament code* (`allowedParticipants`; accessed 19 Dec 2026). <https://developer.riotgames.com/api-details/tournament-v5>
+- AWS. *AWS Global Accelerator pricing* (accessed 19 Dec 2026). <https://aws.amazon.com/global-accelerator/pricing/>
 - Riot Games. *Developer Portal: Policies* (general policies, last updated 29 May 2025: no betting or gambling functionality; tournaments must not include gambling). <https://developer.riotgames.com/policies/general>
 - Riot Games. *League of Legends developer documentation: Tournament API.* <https://developer.riotgames.com/docs/lol>
 - Valve. *Steamworks: User authentication and ownership* (Steam as OpenID 2.0 provider; taken over from Part A). <https://partner.steamgames.com/doc/features/auth>
 
 ## 19. AI use (for the appendix)
 
-Draft sentence for the appendix (Member C): *"Part 2 was prepared with Claude (claude.ai chat, Claude Opus 5.5), which compiled the course material and drafted the threat analysis, and written up with Claude Code (Anthropic, model Claude Opus 5.5), which checked the draft against Part A, ran the STRIDE pass with the EoP card deck, checked product and legal claims against official pages, and built the threat register, the two diagrams and the consistency checks. Member B checked every threat, rating, mitigation and source and adapted them to the SwissArena scenario."*
-Only keep this sentence once the checking is really done.
+Part 2 was prepared with Claude (claude.ai chat, Claude Opus 5.5), which compiled the course material and drafted the threat analysis, and written up with Claude Code (Anthropic, model Claude Opus 5.5), which checked the draft against Part A, ran the STRIDE pass with the EoP card deck, checked product and legal claims against official pages, and built the threat register, the two diagrams and the consistency checks. Member B checked every threat, rating, mitigation and source and adapted them to the SwissArena scenario. On 19 Dec Claude Code also added the changes from Part 1.3 and closed the open points, which Member C reviewed.
 
 ---
 
@@ -608,7 +610,7 @@ Only keep this sentence once the checking is really done.
 part-b-threat-model/
 ├── README.md                        this file
 ├── threats.csv                      threat register: single source of truth for tables and diagrams
-├── requests-for-member-a.md         requested changes to Part A, ready to send
+├── requests-for-member-a.md         accepted additions to Part A, in detail
 ├── top5-for-executive-summary.md    plain-language top 5 for Member C
 ├── diagrams/                        07-risk-matrix.drawio, 08-threat-map.drawio (open with draw.io)
 ├── images/                          PNG exports for this README and the final PDF
@@ -675,7 +677,7 @@ Every candidate from step 4, with the flow, the STRIDE letter, how it was found 
 | R35 | A query as table owner or a missing scope check shows another organizer's data | F10 | I, E | M; Tampering 4; Tampering 10; Information disclosure A; Elevation of privilege 5; Elevation of privilege 6; G multi-tenancy | Kept as T10 |
 | R36 | DDoS on a CS2 match server | F5 | D | M; Denial of service 4; Denial of service 6; P DDoS; H4 | Kept as T11 |
 | R37 | DDoS on a player's home connection during a match | (outside) | D | Denial of service 5 | Dropped: outside our system; organizer rules on disconnects; section 15 |
-| R38 | DDoS on the website at a final | F1 | D | M | Dropped: front door, caching, Shield Standard (ADR-1); Shield Advanced is an open point |
+| R38 | DDoS on the website at a final | F1 | D | M | Dropped: front door, caching, Shield Standard (ADR-1); Shield Advanced not bought (ADR-1) |
 | R39 | Flood of sign-in requests at the login service's own address | F2 | D | M; Denial of service 2; Spoofing 3 | Kept as T12 |
 | R40 | ID checks started for other players or in bulk | F12 | D, E | M; Tampering Q; Elevation of privilege 7; Denial of service 8; Denial of service Q; H9 | Merged into T12 |
 | R41 | A 5,000-player round uses up Riot's 20 requests per second | F7 | D | M; Denial of service K | Merged into T12 |
@@ -688,13 +690,13 @@ Every candidate from step 4, with the flow, the STRIDE letter, how it was found 
 | R48 | An old ledger entry edited with full database access | F9 | T | M | Dropped: the vault copies show it (ADR-2) |
 | R49 | The betting partner receives unpublished data | F15 | I | M | Dropped: C10 gets only published data and has no database access (ADR-5) |
 | R50 | ID documents or bank details leak from our systems | F14 | I | M | Dropped: never stored with us (ADR-4) |
-| R51 | Fake SwissArena emails or a fake "ID check" page phish players for ID documents | F16, F18 | S | Spoofing 5 | Dropped: outside our system; SPF, DKIM, DMARC on our sender domain (diagram 5); player guidance for Member C |
+| R51 | Fake SwissArena emails or a fake "ID check" page phish players for ID documents | F16, F18 | S | Spoofing 5 | Dropped: outside our system; SPF, DKIM, DMARC on our sender domain (diagram 5); player guidance in Part 1.3 |
 | R52 | Final standings changed between C6 and C11 | F13 | T | M | Dropped: C11 checks amounts against the ledger (diagram 5) |
 | R53 | The evidence vault or the logs readable or editable | F9 | T, R | Tampering J; Repudiation 5; Repudiation 7 | Dropped: vault reached only privately, Object Lock, AWS activity logs copied to the log account (ADR-2, diagram 6) |
-| R54 | Privacy duties: consent records, purposes, privacy notice, processing abroad, deletion at partners, reuse for betting or sponsors | F14, F15, F16 | I | Privacy 4; Privacy 7; Privacy 8; Privacy J; Privacy Q; Privacy K | Dropped from the register: legal duties for Member C's Part 1.3 |
+| R54 | Privacy duties: consent records, purposes, privacy notice, processing abroad, deletion at partners, reuse for betting or sponsors | F14, F15, F16 | I | Privacy 4; Privacy 7; Privacy 8; Privacy J; Privacy Q; Privacy K | Dropped from the register: legal duties, covered in Part 1.3 |
 | R55 | A team throws a match for a betting syndicate | (none) | none | P match-fixing; G competitive integrity | Dropped as a threat: business-logic fraud outside STRIDE; chain 2, section 15 |
 | R56 | Money laundering through prize money; prizes split below the 1,000 CHF tax mark | F13, F14 | none | G financial fraud | Dropped: the partner's anti-money-laundering duties (ADR-4), tax rule in Part 1.3; section 15 |
-| R57 | LoL results from the Riot API in the betting feed may conflict with Riot's policies | F15 | none | G legal liability | Dropped as a threat: legal and contract risk; section 15, requested change 15 |
+| R57 | LoL results from the Riot API in the betting feed may conflict with Riot's policies | F15 | none | G legal liability | Dropped as a threat: legal and contract risk; section 15, item 15 in section 16 |
 | R58 | The Steam API is down during registration | F8 | D | M | Dropped: registration goes on, the check repeats (diagram 5) |
 
 **EoP cards per suit** (87 cards; a card "applied" when it matched at least one flow; → threat or candidate it supported):

@@ -47,20 +47,20 @@ Tournament setup and brackets, team registration, scheduling, reminders and the 
 | Left out | Why it is safe to leave out for now |
 |---|---|
 | Spectator ticketing | Not live yet. Not linked to match results or prize money. |
-| Spectator predictions | We assume they are free, use only public data and pay out no money, so they add no new way to leak or change results. If predictions ever involve money or prizes, they count as gambling and must go through the licensed betting partner (legal check in Part 1.3). |
+| Spectator predictions | We assume they are free, use only public data and pay out no money, so they add no new way to leak or change results. If predictions ever involve money or prizes, they count as gambling and must go through the licensed betting partner (Part 1.3). |
 | Sponsor dashboard | Read-only marketing numbers, low risk. Shown dashed in the diagrams. |
 | Stream embedding and chat moderation | Streams run on Twitch and YouTube; we only embed their player (X7). |
 | ELO ranking | Calculated from the results ledger, so it adds no new way to change results. |
 | Mobile app | Planned. It would use the same login and the same access check, so the same protection applies. |
 | AI anti-cheat | Planned. It would read the same evidence vault (D3). We do not add AI just because it sounds modern. |
 | Inside of games, partners' systems | Run by others. We only design the border to them (diagram 5). |
-| Staff and referee laptops, venue buildings | Device and building security are not designed here. Staff sign in with a security key; that protects the login, not an infected laptop (input for Part 2). |
+| Staff and referee laptops, venue buildings | Device and building security are not designed here. Staff sign in with a security key; that protects the login, not an infected laptop (Part B, T06). |
 
 ---
 
 ## 2. Assumptions
 
-Numbers marked "scenario" come from the client. Everything else is our assumption and should be checked with SwissArena.
+Numbers marked "scenario" come from the client. Everything else is our assumption.
 
 **Scale**
 
@@ -75,7 +75,7 @@ Numbers marked "scenario" come from the client. Everything else is our assumptio
 
 - Seed-funded start-up: 3 to 5 developers, one person part-time on operations and security, no 24/7 security team. So we pick managed cloud services and a simple design.
 - Cloud budget in the low thousands of CHF per month; finals cost more for a few hours.
-- One ID check costs a few francs per player (to confirm with the partner).
+- One ID check costs a few francs per player (our estimate).
 
 **Technology**
 
@@ -83,8 +83,8 @@ Numbers marked "scenario" come from the client. Everything else is our assumptio
 - No kernel-level anti-cheat (scenario). Our anti-cheat helper runs with normal user rights.
 - SwissArena gets approved Riot production access (Tournament API and Riot sign-in). Without it, LoL results would have to be entered by hand.
 - Valve offers no public API that reports results from tournament servers. So for CS2 we run our own match servers and take results from them.
-- The payment and ID partner is a licensed Swiss provider. It does ID, selfie and age checks (KYC) and payouts, and it signs its messages.
-- The betting partner holds a Swiss licence. The legal check is in Part 1.3 (Member C).
+- The payment and ID partner is a licensed Swiss provider. It does ID, selfie and age checks (KYC) and payouts, holds the prize money, and signs its messages.
+- The betting partner holds a Swiss licence, so it is Swisslos or Loterie Romande (Part 1.3).
 - Players and organizers have a phone or PC that supports passkeys (needed for sign-in, ADR-3).
 - Most matches are played online from home. LAN events happen a few times a year.
 
@@ -115,7 +115,7 @@ Numbers marked "scenario" come from the client. Everything else is our assumptio
 
 ## 4. Key decisions
 
-Each decision: what we chose, what else we looked at, why, and what it means for security.
+Each decision: what we chose, what else we looked at, why, and what it means for security. The 15 additions in [Part B, section 16](../part-b-threat-model/README.md#16-accepted-additions-to-part-a) are accepted and part of the design; where they go further than the text here, they apply.
 
 ### ADR-1: One core app with modules on managed AWS services in Zurich. Only the money part and the partner feed run apart.
 
@@ -126,7 +126,7 @@ Each decision: what we chose, what else we looked at, why, and what it means for
   - *Frankfurt region only.* A bit cheaper and offers a few more services. We still chose Zurich so personal and tax data stays in Switzerland. Frankfurt holds the backup copies.
 - **Why:** Few moving parts are easier to keep safe. Managed services handle patching, backups and scaling. We split only where the risk is high (money, betting).
 - **Security:** (+) Fewer internal connections to attack. (+) A bug in the core app cannot reach payout data, because it lives in another AWS account. Finance approvals pass through the core app, but the payout service checks the finance officer's own pass itself, so the core app cannot approve a payout on its own. (+) Our app servers are reachable only through the front door. Only the AWS-run login service and the CS2 match servers have their own public address (section 8). (−) One bug in the core app can touch all of its modules. So each module gets its own database rights, and the results ledger has its own database. (−) We depend on AWS.
-- **Open point for management:** AWS Shield Advanced (USD 3,000 per month, 1-year contract) gives extra DDoS help and cost protection. We do not buy it now. We do not know what kind of attack hit the March 2024 final. If it was a common flood against the website, the front door with caching, firewall rate limits and AWS Shield Standard (included for free) is built for that. Ask SwissArena for the logs of that attack, and decide again after the first international series.
+- **No AWS Shield Advanced** (USD 3,000 per month, 1-year contract). The front door with caching, firewall rate limits and the free AWS Shield Standard protects the website, and Shield Standard also covers the entry point for the match servers (Part B, T11). We do not know what kind of attack hit the March 2024 final, so SwissArena reviews this decision after the first international series with the logs of that attack.
 
 ### ADR-2: Results come from the game, not from players, and are kept in an add-only, chained ledger plus a write-once vault.
 
@@ -136,6 +136,7 @@ Each decision: what we chose, what else we looked at, why, and what it means for
   - **Signing keys for CS2 results.** When a match server is started, the game connector (C9) gives it its own signing key, valid for that one match only, and remembers which key belongs to which server. A result signed with any other key, or for another match, is refused. On AWS the key exists only on the running server and is gone when the server stops. Servers at a LAN venue get their keys at the start of each event day, valid only for that day's matches, because the venue may lose its internet connection. Other people have physical access there, so a copied key cannot be ruled out: a LAN result counts only after the on-site referee also confirms the score in the staff console, and the ledger marks it "LAN".
   - Every result, dispute and referee decision is a **new entry** in the results ledger (D2). Each entry contains a fingerprint (SHA-256 hash) of itself and of the entry before it. Changing an old entry breaks every later fingerprint, so it shows.
   - The app's database user may only add rows. It has no right to change or delete them.
+  - **IDs, not names.** Ledger, vault copies and audit log hold only player, team and staff IDs. For a referee decision the ledger holds the outcome and a fingerprint of the written reasons; the reasons themselves are in the vault (Part 1.3).
   - Every entry, and every piece of evidence (screenshots, program lists, replays), is also copied into the evidence vault (D3: Amazon S3 with Object Lock in compliance mode). In this mode nobody can delete or change a file before its end date, not even the AWS root user. Evidence stays at least 6 months (scenario); exact retention times are set in Part 1.3.
   - The vault copies are what make the chain hold: someone with full database access could recalculate every fingerprint after a change, but the result would no longer match the copies in the vault.
   - If a game API is down, a referee can enter a result by hand. It is marked "manual" and checked again later.
@@ -145,7 +146,7 @@ Each decision: what we chose, what else we looked at, why, and what it means for
   - *Blockchain.* No real benefit: SwissArena is the only one writing, and it adds cost and complexity.
   - *Amazon QLDB (a ledger database).* AWS ended this service on 31 July 2025.
 - **Why:** Disputes can go to legal arbitration, so we must prove that a result was not changed afterwards (chain of custody, see diagram 3). Fingerprint chains and write-once storage do this with standard, cheap tools.
-- **Security:** (+) History cannot be changed silently. (+) The payout points back to the ledger entry it pays. (−) This is *tamper-evident*, not magic: someone with the right role could still add a false entry. But it is signed with their name and needs a second referee to overturn a result (ADR-3). (−) At a LAN venue a copied signing key cannot be ruled out; the on-site referee's confirmation and the replay in the vault are the backstop (section 8). (−) Write-once storage also means wrong data cannot be deleted early; personal data in evidence needs a clear end date (Part 1.3).
+- **Security:** (+) History cannot be changed silently. (+) The payout points back to the ledger entry it pays. (−) This is *tamper-evident*, not magic: someone with the right role could still add a false entry. But it carries their staff ID and needs a second referee to overturn a result (ADR-3). (−) At a LAN venue a copied signing key cannot be ruled out; the on-site referee's confirmation and the replay in the vault are the backstop (section 8). (−) Write-once storage also means wrong data cannot be deleted early; personal data in evidence needs a clear end date (Part 1.3).
 
 ### ADR-3: Sign in with a passkey; the game account is linked, not used to sign in. Staff sign in apart. Every right is a role plus a scope. Dangerous actions need a second person.
 
@@ -155,7 +156,7 @@ Each decision: what we chose, what else we looked at, why, and what it means for
   - Staff (referees, platform admins, finance) use a separate account pool, invite only, with security keys, on a separate staff console (C3).
   - Every request is checked by the access check (C8): valid pass (token, 15 minutes)? Does the role allow this action? Is it inside the user's own organizer, team or tournament (scope)?
   - Organizers are kept apart in the database too: every row carries the organizer's ID and PostgreSQL row-level security only returns rows of that organizer.
-  - Dangerous actions need a second person: changing a bracket after the start, overturning a result, payouts above 1,000 CHF, granting or changing a staff role, emergency admin access.
+  - Dangerous actions need a second person: changing a bracket after the start, overturning a result, payouts above 1,000 CHF (counted per player and year, ADR-4), granting or changing a staff role, emergency admin access.
   - Nothing is hard-deleted. Brackets and tournaments are archived and can be restored.
   - Separation of duties: referees decide results, finance approves money, admins run the platform. Nobody can do two of these.
   - **Who gives out roles.** Staff roles (referee, finance officer, platform admin) are granted only in the staff console, by a platform admin, and only after a second platform admin approves. Nobody can change their own roles. One person holds only one staff role, so the access check refuses a grant that would give someone a second duty. Platform admins also assign referees to tournaments (the referee's scope). Organizers invite co-organizers only into their own organization and cannot give out staff roles. Every role change goes to the audit log and raises an alert.
@@ -166,16 +167,16 @@ Each decision: what we chose, what else we looked at, why, and what it means for
   - *One global "admin" role.* This is how a whole bracket got deleted.
   - *A separate database per organizer.* Stronger separation, but 100+ databases to run. Too costly now; can be offered later to big customers.
 - **Why:** Fixes the two pilot problems directly (account takeover, deleted bracket) and answers "who can change what".
-- **Security:** (+) A hacked game account or a phished password is not enough to take over a SwissArena account. (+) If Steam, Riot or Battle.net is down, sign-in still works; only new links wait. (+) Mistakes can be undone. (+) One person or one stolen account cannot fix a match *and* pay for it. (−) Two platform admins working together could still give out a role; the alert and the audit log make it visible, not impossible (input for Part 2). (−) Players need a device that supports passkeys, and approvals slow organizers down on match day, so a referee must always be on duty. (−) A lost phone means a lost passkey. Account recovery then becomes the easiest way in for an attacker, so it must be slow and checked by a person (input for Part 2). (−) Passkeys as a second factor need Cognito's paid Essentials plan and the right settings; we test this before launch. (−) Linking needs some code of our own, including a small adapter for Steam, which still uses the old OpenID 2.0 standard that Cognito does not support. That is extra code to secure.
+- **Security:** (+) A hacked game account or a phished password is not enough to take over a SwissArena account. (+) If Steam, Riot or Battle.net is down, sign-in still works; only new links wait. (+) Mistakes can be undone. (+) One person or one stolen account cannot fix a match *and* pay for it. (−) Two platform admins working together could still give out a role; the alert and the audit log make it visible, not impossible (Part B, T09). (−) Players need a device that supports passkeys, and approvals slow organizers down on match day, so a referee must always be on duty. (−) A lost phone means a lost passkey. Account recovery then becomes the easiest way in for an attacker, so it must be slow and checked by a person (designed in Part B, T01). (−) Passkeys as a second factor need Cognito's paid Essentials plan and the right settings; we test this before launch. (−) Linking needs some code of our own, including a small adapter for Steam, which still uses the old OpenID 2.0 standard that Cognito does not support. That is extra code to secure.
 
 ### ADR-4: ID and age checks and payouts are done by a licensed partner, before the first prize match. We keep only the result.
 
 - **Decision:**
-  - The payment and ID partner (X4) checks ID, selfie and age (KYC) and sends the money.
+  - The payment and ID partner (X4) checks ID, selfie and age (KYC) and sends the money. Organizers pay the prize money straight to the partner; SwissArena never holds it.
   - Players show their ID and enter their bank details on the partner's own page, never with us. We store only: check passed or failed, date of birth, the partner's reference, and, for winners above 1,000 CHF, the tax details (D4, encrypted, payments account). No ID copies, no bank details.
-  - The check happens **once per player, before their first match in a prize tournament**, not at payout. Organizers of very big open qualifiers may move it to the prize stage (for example the last 64). Rules for players under 18 are set in Part 1.3.
+  - The check happens **once per player, before their first match in a prize tournament**, not at payout. Organizers of very big open qualifiers may move it to the prize stage (for example the last 64), but not in the international series. Rules for players under 18 are set in Part 1.3.
   - The tournament module (C5) asks the payout service to start a check and sends only the player's reference. The payout service tells the tournament module only "ID and age check passed: yes / no" (diagrams 2 and 3b). Check-in for a prize tournament stays closed until the answer is yes. The payout service checks the status again before it pays, so a flag changed in the main database alone does not release money.
-  - The payout service (C11) marks every prize above 1,000 CHF for tax reporting.
+  - The payout service (C11) adds up each player's prizes per calendar year and marks the player for tax reporting once the sum is above 1,000 CHF. The second finance approval uses the same sum, so splitting a prize does not help.
 - **Other options:**
   - *We check IDs ourselves (upload plus staff review).* We would store ID copies, a big data breach risk, and staff cannot spot good fakes.
   - *Check only at payout.* Too late: in the pilot the 16-year-old had already played and won.
@@ -186,14 +187,14 @@ Each decision: what we chose, what else we looked at, why, and what it means for
 
 - **Decision:**
   - **Game connector (C9)** is the only module that talks to Riot and Steam and receives results from our CS2 servers. It holds the API keys (in AWS Secrets Manager), queues and caches calls to stay under the rate limit, and accepts a result only for a tournament code we created or a match server we started.
-  - **Partner feed (C10)** is a small separate service with no access to the main database. It only receives schedules and results *after* they are published to everyone, and pushes them to the betting partner within seconds over mutual TLS with an API key and a fixed IP address. Every message is numbered and logged. The partner cannot ask us for anything.
+  - **Partner feed (C10)** is a small separate service with no access to the main database. It only receives schedules and results *after* they are published to everyone, and pushes them to the betting partner within seconds over mutual TLS with an API key and a fixed IP address. Every message is numbered and logged. The partner cannot ask us for anything. The feed carries only CS2 tournaments with the 18+ rule (Part 1.3).
   - Draft schedules are visible only to the organizers and referees of that tournament, and every view is logged, so a leak can be traced.
 - **Other options:**
   - *Each module calls the APIs itself.* Keys spread everywhere, rate limits broken.
   - *Let the betting partner read our normal API.* One bug or wrong setting and it sees unpublished data.
   - *Send data to the betting partner with a delay.* Breaks the "real-time" requirement.
 - **Why:** The suspected schedule leak and the fact that publisher APIs can change or be switched off at any time.
-- **Security:** (+) One place to watch and to cut off per side. (+) A betting partner cannot see anything the public cannot. (−) The game connector is a single point of failure, so we keep the manual fallback (ADR-2). (−) An insider with normal access can still leak a draft schedule; logging makes it traceable, not impossible (left for Part 2).
+- **Security:** (+) One place to watch and to cut off per side. (+) A betting partner cannot see anything the public cannot. (−) The game connector is a single point of failure, so we keep the manual fallback (ADR-2). (−) An insider with normal access can still leak a draft schedule; logging makes it traceable, not impossible (Part B, T05).
 
 ---
 
@@ -328,13 +329,13 @@ Same design, different numbers. The core app grows from 2 to about 20 copies, an
 
 ## 8. What this design cannot do
 
-Honest limits, as input for Part 2:
+Honest limits; Part B rates the threats behind them:
 
 - **Cheating without kernel access.** The helper can spot signs of a virtual machine and known cheat programs, but a skilled cheater can hide from it. Replays and referee review are the backstop; prize matches on virtual machines are not allowed by the rules.
 - **Attacks on a match server.** Game traffic cannot pass the front door, and every player in a match knows the server's address. Someone who leaks it can attack that one match. We limit the damage (new server, new address), but we cannot prevent it.
 - **Insiders with normal access.** Logs, second-person rules and the publish-first feed make leaks and fraud traceable and harder, not impossible. Two platform admins working together could also give out a staff role.
 - **LAN venues.** Other people have physical access to the match servers there, so a signing key could be copied. The on-site referee's confirmation and the replay make a forged LAN result hard to hide, not impossible.
-- **Partners we cannot control.** If Riot ends our API access, LoL results become manual. If the ID partner makes a wrong decision, we inherit it.
+- **Partners we cannot control.** If Riot ends our API access, LoL results become manual. Riot also bans betting functions, so the betting feed carries CS2 only (ADR-5). If the ID partner makes a wrong decision, we inherit it.
 - **Our assumptions.** If the numbers in section 2 are wrong (for example many more LAN events, or no Riot production access), parts of this design must be checked again.
 
 ---
@@ -363,8 +364,7 @@ Honest limits, as input for Part 2:
 
 ### AI use (for the appendix)
 
-Draft sentence for the appendix (Member C): *"Part A was drafted with Claude Code (Anthropic, model Claude Opus 5.5): it helped write the diagram generator, the diagram layouts and the first version of this text, and on 16 Dec it reviewed Part A against the assignment and corrected errors (among them a wrong claim about Amazon Cognito); in a second review it added the ID and age check data flow (diagram 3b), the rules for who gives out roles and the signing keys for CS2 results. Member A checked every statement, number and source and adapted them to the SwissArena scenario."*
-Only keep this sentence once the checking is really done.
+Part A was drafted with Claude Code (Anthropic, model Claude Opus 5.5): it helped write the diagram generator, the diagram layouts and the first version of this text, and on 16 Dec it reviewed Part A against the assignment and corrected errors (among them a wrong claim about Amazon Cognito); in a second review it added the ID and age check data flow (diagram 3b), the rules for who gives out roles and the signing keys for CS2 results. Member A checked every statement, number and source and adapted them to the SwissArena scenario. On 19 Dec Claude Code also added the changes from Parts 1.3 and 2, which Member C reviewed.
 
 ---
 
@@ -449,3 +449,16 @@ Same rule: **no ID was added, removed or renamed.** Diagram numbers 1 to 6 stay 
 
 - The role table under diagram 4 is now text: put it in the report as a normal table.
 - Diagrams are about 1,600 units wide (diagram 1: about 1,230). At full A4 text width their smallest text prints at about 3.5 pt, so put each diagram on its own page at full width. The PNGs are exported at 2x, so they stay sharp when the PDF is zoomed on screen. Landscape pages do not help because the diagrams are almost square; A3 pages would, if a printed copy is needed.
+
+### Changes from Part 1.3 (19 Dec)
+
+Text only: no diagram and no ID changed.
+
+| What changed | Why | Where |
+|---|---|---|
+| Ledger, vault copies and audit log hold IDs, not names; the reasons of a decision are in the vault | The ledger cannot be deleted, but players can ask for deletion | ADR-2 |
+| The payment partner holds the prize money | Holding it ourselves could fall under anti-money-laundering law | Section 2, ADR-4 |
+| Prizes are added up per player and calendar year | Stops prizes being split below 1,000 CHF | ADR-3, ADR-4 |
+| The betting feed carries only CS2 tournaments with the 18+ rule | Riot bans betting functions; no bets on events with mostly minors | ADR-5, section 8 |
+| All 15 additions from Part B are accepted | They close the gaps the threat model found | Section 4 |
+| No AWS Shield Advanced | The free Shield Standard covers the website and the match-server entry point | ADR-1 |

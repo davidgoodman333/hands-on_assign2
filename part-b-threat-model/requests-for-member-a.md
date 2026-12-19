@@ -1,4 +1,6 @@
-# Requested changes to Part A (from Part 2, the threat model)
+# Accepted additions to Part A (from Part 2, the threat model)
+
+> **19 Dec: all 15 items are accepted.** Item 15 is settled in Part 1.3: the betting feed carries CS2 only.
 
 Hi David, here are the changes the threat model asks of Part A, most important first. Each item says what to change, where, which threat it comes from (details in [README](README.md) sections 7, 11 and 12), and whether it is a text change only or also a diagram change.
 
@@ -6,7 +8,7 @@ Hi David, here are the changes the threat model asks of Part A, most important f
 2. **Who may enter a running match (T02).** C13 admits only the linked game accounts of the checked-in roster (C5 sends the list through C9 when the server starts); for LoL, C9 compares the players in Riot's match data with the roster after each game and marks a mismatch "disputed"; C4 stores one canonical ID per game account and our Steam adapter verifies every answer as OpenID 2.0 section 11 requires. *Where:* ADR-2 and ADR-3; diagram 3 step 4 text. *Type:* text, and the step-4 text in diagram 3.
 3. **Evidence signed at capture (T03, T13).** The helper (C12) signs each upload with a per-match key that C7 issues at match start; the fingerprint goes into the ledger (D2) and the vault (D3) on arrival, before any processing. *Where:* diagram 3, steps 1 and 2; ADR-2. *Type:* text and the step texts in diagram 3.
 4. **Decisive stages at LAN or supervised (T03).** State that the playoffs and final of the international series are played at LAN or with proctoring, and that referees review the server-side replays of flagged and randomly chosen prize matches. This is a management decision; Part A could record it as an assumption. *Where:* section 2 (assumptions) or section 8. *Type:* text only.
-5. **Protected entry point for match servers (T11).** Players connect to a static anycast address on the AWS edge network (AWS Global Accelerator) instead of the server's own address; every final gets a hot-standby server. *Where:* ADR-1 (security, open point) and diagram 6 (game server network and DDoS note point 5). *Type:* text and diagram 6.
+5. **Protected entry point for match servers (T11).** Players connect to a static anycast address on the AWS edge network (AWS Global Accelerator) instead of the server's own address; every final gets a hot-standby server. *Where:* ADR-1 (security) and diagram 6 (game server network and DDoS note point 5). *Type:* text and diagram 6.
 6. **Draft schedules (T05).** Short draft window; drafts only for the organizer staff assigned to the tournament, referees see only their own matches; reminders to players only after publication. *Where:* ADR-5 and the X6 card in diagram 5 ("Reminders only after publication"). *Type:* text and diagram 5 card.
 7. **Transaction signing for payouts and disqualifications (T06).** The staff member signs the exact action (payout ID and amount, or match and team) with their security key; C11 and C8 check the signature with public keys they hold themselves. A second referee confirms disqualifications in prize tournaments. Player-written text is escaped in the staff console, which runs with a strict content security policy. *Where:* ADR-3, the role table under diagram 4 (Referee and Finance officer rows), the note in diagram 2. *Type:* text and the diagram 2 note.
 8. **Engineers' production access (T09).** Add the assumption that engineers and the part-time operations person have production access, and the rule: per task, approved by a second person, time-limited, logged in the log and backup account; C8's rules, the roles table and helper releases change only through reviewed code, and helper releases are signed. *Where:* section 2 or section 6 (P3 description), diagram 6 log and backup account note. *Type:* text, and optionally the diagram 6 note.
@@ -16,8 +18,8 @@ Hi David, here are the changes the threat model asks of Part A, most important f
 12. **Partner messages (T07).** Every message to C11 carries the player reference, a unique message ID and a time; C11 rejects duplicates and old messages. *Where:* diagram 5 (X4 card), diagram 3b step 7. *Type:* text and the diagram 5 card.
 13. **No prize-stage exception for the series (T08).** The international series checks before the first prize match; check-in asks C11 directly and the flag in D1 is only a copy. *Where:* ADR-4, diagram 3b note. *Type:* text and the diagram 3b note.
 14. **One day key per venue server (T04).** Each LAN venue server gets its own day key, revoked after the event day; the referee compares the score with the server's own scoreboard and replay before confirming. *Where:* ADR-2. *Type:* text only.
-15. **Riot's betting policy (no threat ID, Appendix A R57).** Riot's general developer policies say a product using the Riot API cannot feature betting or gambling. Please name this under "Partners we cannot control" as an open question for management and Member C: may LoL results go into the betting feed (C10)? *Where:* section 8. *Type:* text only.
+15. **Riot's betting policy (no threat ID, Appendix A R57).** Riot's general developer policies say a product using the Riot API cannot feature betting or gambling. So LoL results do not go into the betting feed (C10); Part A names this under "Partners we cannot control". *Where:* section 8. *Type:* text only.
 
-No new IDs needed. Part B stays valid if you decide against an item; just tell me which ones you adopt so I can update the status column.
+No new IDs needed.
 
 Thanks, Bozhidar (Member B)

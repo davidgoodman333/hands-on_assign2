@@ -36,7 +36,7 @@ Public tournament pages show players and their teams, and the anti-cheat program
 
 1. **Before the first international series:** design the way back into a lost account (T01).
 2. Decide which stages of the series are played at a LAN event or under supervision, and plan referee time for reviewing recordings (T03).
-3. Protect the game servers of every final and keep a standby server ready; decide on extra DDoS protection after the first series (T11).
+3. Protect the game servers of every final and keep a standby server ready; review the DDoS protection after the first series (T11).
 4. Shorten the time schedules stay private, limit who sees them, and add a reporting clause to the betting-partner contract (T05).
 5. Make player profiles private by default and limit what the anti-cheat program records (T14).
 
@@ -44,6 +44,6 @@ Public tournament pages show players and their teams, and the anti-cheat program
 
 Two of the seven pilot cases are already largely fixed by the design: a 16-year-old with a fake ID can no longer play prize matches before the ID check (T08), and one admin can no longer delete a bracket, because nothing is deleted and changes after the start need a referee's OK (T15).
 
-## One open question for management (not in the top 5)
+## Betting feed (not in the top 5)
 
-Riot's developer rules say that products using Riot's data must not offer betting or gambling. Whether SwissArena may send League of Legends results to its betting partner should be clarified with Riot and a lawyer (Part 1.3); if not, the betting feed carries CS2 data only (README section 15).
+Riot's developer rules say that products using Riot's data must not offer betting or gambling. So SwissArena sends no League of Legends results to its betting partner; the betting feed carries CS2 data only (Part 1.3).
