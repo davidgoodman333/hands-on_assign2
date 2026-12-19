@@ -3,7 +3,7 @@
 This is Member B's part of Assignment 2: **Part 2** (threat identification, risk assessment, mitigation strategy).
 It builds on Part A at commit `e65e827` ([part-a-architecture/README.md](../part-a-architecture/README.md)) and uses Part A's IDs (P, S, C, D, X) and terms everywhere: front door (C1), access check (C8), pass (the 15-minute token), results ledger (D2), evidence vault (D3), payout service (C11).
 
-> **Status 18 Dec: ready for review.** `threats.csv` is the single source of truth: both diagrams are built from it, and `python -m partb.check` checks that the tables in this README say the same. Changes this model asks of Part A are listed in [section 16](#16-requested-changes-to-part-a) and, ready to send, in [requests-for-member-a.md](requests-for-member-a.md). The top 5 for the executive summary are in [top5-for-executive-summary.md](top5-for-executive-summary.md).
+> **Status 19 Dec: reviewed by Member C.** `threats.csv` is the single source of truth: both diagrams are built from it, and `python -m partb.check` checks that the tables in this README say the same. Changes this model asks of Part A are listed in [section 16](#16-requested-changes-to-part-a) and, ready to send, in [requests-for-member-a.md](requests-for-member-a.md). The top 5 for the executive summary are in [top5-for-executive-summary.md](top5-for-executive-summary.md).
 
 **Contents**
 
